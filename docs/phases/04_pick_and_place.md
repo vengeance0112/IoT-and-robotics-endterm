@@ -22,3 +22,7 @@ flowchart LR
 ```
 
 The final three trials all lifted on the first attempt. See [the verification report](../GRASP_VERIFICATION.md) for measured results.
+
+## What counts as successful contact
+
+The gripper approaches with the fingers open and the palm level. Closing presses the faces of the fingers against the cube. The longer contact area, brief settling period and slower lift reduce the chance of slip. MoveIt reporting that an arm trajectory finished only confirms the arm motion. The independent cube-pose check confirms whether the cube actually rose. At delivery, the controller checks the cube position again after retracting the arm.

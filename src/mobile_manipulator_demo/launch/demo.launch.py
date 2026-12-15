@@ -10,7 +10,7 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
-    launch = Path(get_package_share_directory('student_manipulator')) / 'launch'
+    launch = Path(get_package_share_directory('mobile_manipulator_demo')) / 'launch'
     return LaunchDescription([
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='false'),
@@ -21,7 +21,7 @@ def generate_launch_description():
                               'rviz': LaunchConfiguration('rviz')}.items(),
         ),
         IncludeLaunchDescription(PythonLaunchDescriptionSource(str(launch / 'autonomy.launch.py'))),
-        Node(package='student_manipulator', executable='mission',
+        Node(package='mobile_manipulator_demo', executable='mission',
              parameters=[{'use_sim_time': True}], output='screen',
              condition=IfCondition(LaunchConfiguration('mission'))),
     ])

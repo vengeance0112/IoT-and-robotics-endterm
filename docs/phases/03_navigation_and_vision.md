@@ -15,3 +15,7 @@ Turning caused slip. In trial 11, AMCL and the simulator disagreed about heading
 ## Direct route
 
 The blue X is home at (-1.45, -1.22) m. The yellow pickup platform is at (1.85, -1.22) m. The green platform is diagonally across the room at (-1.85, 1.22) m. Their centers are 4.43 m apart. Nav2 aims for a base pose within arm reach of each station. After lifting, the robot rotates toward delivery, crosses the room on a single goal and turns to face the green platform. Only after release does the base reverse for arm clearance.
+
+## How the detector estimates a position
+
+The RGB image identifies candidate red pixels. The depth image supplies the distance at the same location. Camera intrinsics specify how far each pixel lies from the camera principal point. The detector converts the pixel and depth to an optical-frame point and transforms it to the robot base before the mission uses it. A hidden cube or a missing depth value can prevent a usable estimate. This scene uses a known red payload rather than a general object classifier.

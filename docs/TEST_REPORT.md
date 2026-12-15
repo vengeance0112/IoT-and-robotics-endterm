@@ -44,3 +44,7 @@ See evidence/mission.txt, evidence/home.txt, evidence/delivery-pose.txt and logs
 The first startup failed during planner activation. The next launch completed in 174 seconds. Nav2 accepted exactly three goals, pickup, direct delivery and home. The third grasp lifted the cube to 0.236 m. It settled 8.2 cm from the green stand center. Gazebo measured 5.6 cm home error and AMCL estimated 6.8 cm. The map marks both platforms occupied and the X free. See evidence/direct-mission.txt, direct-cube.txt and direct-home.txt. Earlier trials used the original layout.
 
 See [Grasp verification](GRASP_VERIFICATION.md) for the final gripper and three repeatability trials.
+
+## Evidence and version history
+
+Earlier launch and grasp experiments explain why the current controller waits for localization, verifies the physical lift and keeps bounded retries. The final recorded repeatability series is in [Grasp verification](GRASP_VERIFICATION.md). The trace files keep the original ROS package name because they were captured before the package rename.

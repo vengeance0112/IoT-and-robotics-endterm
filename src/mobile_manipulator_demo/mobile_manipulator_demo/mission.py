@@ -19,7 +19,7 @@ from tf2_ros import Buffer, TransformListener
 from trajectory_msgs.msg import JointTrajectoryPoint
 from visualization_msgs.msg import Marker
 
-from student_manipulator.perception import CubeCamera
+from mobile_manipulator_demo.perception import CubeCamera
 
 
 HOME = (-1.45, -1.22)

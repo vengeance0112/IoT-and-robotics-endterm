@@ -4,7 +4,7 @@ The four driven wheels sit under a rectangular chassis. A separate upright suppo
 
 ```bash
 source env.sh
-xacro src/student_manipulator/description/robot.urdf.xacro > /tmp/stet302_robot.urdf
+xacro src/mobile_manipulator_demo/description/robot.urdf.xacro > /tmp/stet302_robot.urdf
 check_urdf /tmp/stet302_robot.urdf
 ```
 
@@ -18,3 +18,7 @@ In Gazebo, look for the yellow pickup stand, green drop-off stand and red cube. 
 - `config/lab.pgm` and `config/lab.yaml` define the map image and its origin. When moving a stand, update the map and the mission goals together.
 
 ![The pickup stand, delivery stand and blue X in Gazebo](../images/stations.png)
+
+## Model checks
+
+The visual geometry controls appearance, the collision geometry controls contact, and the inertial values control how the simulated body reacts to forces. The four continuous wheel joints share an axle direction. The four arm hinges and two sliding fingers use separate names so the trajectory controllers can bind to them. Confirm the fingertips can reach both stand surfaces without the chassis touching either platform. See the [component table](../COMPONENT_MEASUREMENTS.md) for masses, dimensions, joint limits and sensor mount positions.

@@ -2,7 +2,7 @@ from os.path import isfile
 from glob import glob
 from setuptools import setup
 
-name = 'student_manipulator'
+name = 'mobile_manipulator_demo'
 
 setup(
     name=name,
@@ -14,5 +14,5 @@ setup(
         *[(f'share/{name}/{folder}', [file for file in glob(f'{folder}/*') if isfile(file)])
           for folder in ('description', 'config', 'worlds', 'launch')],
     ],
-    entry_points={'console_scripts': ['mission = student_manipulator.mission:main']},
+    entry_points={'console_scripts': ['mission = mobile_manipulator_demo.mission:main']},
 )

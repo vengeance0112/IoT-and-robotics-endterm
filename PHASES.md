@@ -1,6 +1,6 @@
 # Development phases
 
-Start with the [architecture](docs/01_ARCHITECTURE.md) for the complete system flow and [setup](docs/SETUP.md) to prepare the workspace.
+Start with the [architecture](docs/01_ARCHITECTURE.md) for the complete system flow and [setup](README.md#setup-on-a-new-machine) to prepare the workspace.
 
 | Phase | Milestone |
 | --- | --- |

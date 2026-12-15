@@ -15,3 +15,15 @@ Use this proposed work split to coordinate reviews and presentation practice. Re
 2. Members 2 and 3 check that the base stops within arm reach at both stands.
 3. Members 3 and 4 check the lift and release against Gazebo measurements.
 4. All four rehearse the full mission and review the evidence before submission.
+
+## Milestones and dependencies
+
+| Milestone | Working agreement | Review evidence |
+| --- | --- | --- |
+| Scene and geometry | Member 1 records stand, wheel and joint positions. Member 2 uses them to check map alignment. | Gazebo scene and component table |
+| Localization and drive | Member 2 checks TF, scans and controller readiness before testing goals. | Controller list and achieved goals |
+| Camera and grasp | Member 3 receives the docking geometry and verifies reach, contact and retry handling. | Detection, lift and placement messages |
+| Integration | Member 4 runs fresh launches and checks that reported errors use Gazebo ground truth. | Three logs and pose files |
+| Review | All four inspect the commands from the README and explain their part of the mission. | Build instructions, report and recorded contributions |
+
+Record actual contributions with the group's names before submission. For each entry, note the file, scene change, test, or written section that the member completed.

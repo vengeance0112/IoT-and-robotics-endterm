@@ -1,6 +1,6 @@
 # Project architecture
 
-The mission coordinator in `src/student_manipulator/student_manipulator/mission.py` sends navigation and arm goals, waits for their results, and checks that the cube actually moved. Each part of the software performs a small job.
+The mission coordinator in `src/mobile_manipulator_demo/mobile_manipulator_demo/mission.py` sends navigation and arm goals, waits for their results, and checks that the cube actually moved. Each part of the software performs a small job.
 
 ## Build order
 
@@ -45,3 +45,22 @@ flowchart TD
 ```
 
 See [Development phases](../PHASES.md) for files, commands and expected results.
+
+## Names, frames and launch order
+
+The ROS package is `mobile_manipulator_demo`. Its top-level launch coordinates the simulation, navigation, motion planning and mission. The URDF describes links and joints, Xacro expands repeated definitions, SDF defines the room, and YAML stores controller, bridge and navigation settings.
+
+Gazebo publishes simulation time. Robot state publisher uses joint positions to publish transforms between robot links. Gazebo odometry supplies the odom-to-base transform, and AMCL relates odom to the static map. The camera optical frame defines the convention for converting pixels to points. The mission uses TF to express those points relative to the base.
+
+The lifecycle manager activates the Nav2 servers before the mission sends goals. The mission also waits for localization; a working Gazebo window alone does not confirm autonomy is ready. MoveIt sends arm trajectories to the arm controller, and the mission sends the finger trajectory separately.
+
+```mermaid
+flowchart LR
+    W["SDF world and expanded URDF"] --> G["Gazebo and robot state publisher"]
+    G --> B["Bridge and joint states"]
+    B --> T["Map, odom and base transforms"]
+    T --> N["Nav2 lifecycle activation"]
+    N --> M["Mission goals"]
+    B --> V["RGB-D detector"]
+    V --> M
+```

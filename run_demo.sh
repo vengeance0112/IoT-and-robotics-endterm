@@ -16,4 +16,4 @@ if [[ " $* " != *" gui:=false "* ]]; then
         done
     ) > /dev/null 2>&1 &
 fi
-exec ros2 launch student_manipulator demo.launch.py "$@"
+exec ros2 launch mobile_manipulator_demo demo.launch.py "$@"

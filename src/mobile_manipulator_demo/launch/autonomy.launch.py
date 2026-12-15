@@ -7,7 +7,7 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
-    share = Path(get_package_share_directory('student_manipulator'))
+    share = Path(get_package_share_directory('mobile_manipulator_demo'))
     config = share / 'config'
     urdf = subprocess.check_output([
         'xacro', str(share / 'description/robot.urdf.xacro'),

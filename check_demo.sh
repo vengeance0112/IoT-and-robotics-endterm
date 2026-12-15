@@ -4,7 +4,7 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 source env.sh
 tmp_robot=$(mktemp)
 trap 'rm -f -- "$tmp_robot"' EXIT
-xacro src/student_manipulator/description/robot.urdf.xacro > "$tmp_robot"
+xacro src/mobile_manipulator_demo/description/robot.urdf.xacro > "$tmp_robot"
 check_urdf "$tmp_robot"
 controllers=$(timeout 8 ros2 control list_controllers)
 printf '%s\n' "$controllers"
