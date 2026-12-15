@@ -5,14 +5,14 @@ Environment: Ubuntu 24.04 under WSL 2, ROS 2 Jazzy, Gazebo Harmonic 8.15.0. The 
 | Check | Observed result | Evidence |
 | --- | --- | --- |
 | Expand and validate URDF | Pass. Robot tree parsed, including four drive wheels, four arm joints and two fingers. | evidence/subsystems.txt |
-| Gazebo world and spawn | Pass. Robot spawned in the room and camera, scan and physics systems ran. | logs/trial-09.log |
-| Drive, arm, fingers and joint feedback | Pass. Four controller groups active. Drive reached the pickup and arm and finger actions executed. | evidence/subsystems.txt, logs/trial-09.log |
+| Gazebo world and spawn | Pass. Robot spawned in the room and camera, scan and physics systems ran. | Trial 09 summary below |
+| Drive, arm, fingers and joint feedback | Pass. Four controller groups active. Drive reached the pickup and arm and finger actions executed. | evidence/subsystems.txt, Trial 09 summary below |
 | Simulated sensors | Pass. Received LiDAR, RGB, depth, camera calibration, IMU and clock messages. | evidence/subsystems.txt |
-| Nav2 and localization | Pass for pickup. AMCL, map server, planner, controller and navigator reached active state. | logs/trial-09.log |
-| RGB-D detection | Pass. Trial 09 estimated a target of (0.429, -0.026, 0.148) m in the base frame. | logs/trial-09.log |
-| MoveIt execution | Pass. Planned and executed approach, lift and carry motions. | logs/trial-09.log |
-| Physical grasp | Pass on observed runs. The cube center rose from about 0.140 m to 0.237 m in trial 05 and 0.236 m in trial 09. | logs/trial-05.log, logs/trial-09.log, evidence/gazebo-pickup.png |
-| Graphical tools | Gazebo and RViz opened over WSLg. | evidence/gazebo-pickup.png, logs/rviz.log |
+| Nav2 and localization | Pass for pickup. AMCL, map server, planner, controller and navigator reached active state. | Trial 09 summary below |
+| RGB-D detection | Pass. Trial 09 estimated a target of (0.429, -0.026, 0.148) m in the base frame. | Trial 09 summary below |
+| MoveIt execution | Pass. Planned and executed approach, lift and carry motions. | Trial 09 summary below |
+| Physical grasp | Pass on observed runs. The cube center rose from about 0.140 m to 0.237 m in trial 05 and 0.236 m in trial 09. | Trial 05 and 09 summaries below, evidence/gazebo-pickup.png |
+| Graphical tools | Gazebo and RViz opened over WSLg. | evidence/gazebo-pickup.png, evidence/rviz.png |
 | MATLAB visual walkthrough | Passed on Windows in MATLAB R2026b Update 3. All three forward-kinematics checks passed at a tolerance of 1e-8 m. The figure exported. | evidence/matlab-test.log, evidence/matlab-arm-poses.png |
 
 ## Integration trials
@@ -48,3 +48,5 @@ See [Grasp verification](GRASP_VERIFICATION.md) for the final gripper and three 
 ## Evidence and version history
 
 Earlier launch and grasp experiments explain why the current controller waits for localization, verifies the physical lift and keeps bounded retries. The final recorded repeatability series is in [Grasp verification](GRASP_VERIFICATION.md). The trace files keep the original ROS package name because they were captured before the package rename.
+
+See the [verification and debugging guide](VERIFICATION_AND_DEBUGGING.md) for the tools, decisions and follow-up checks.

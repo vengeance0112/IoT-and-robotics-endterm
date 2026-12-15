@@ -109,6 +109,9 @@ The cube detector uses RGB-D to choose the target. Gazebo pose data verifies the
 | --- | --- |
 | [System architecture](docs/01_ARCHITECTURE.md) | Build order, data flow and mission states |
 | [Build phases](PHASES.md) | Implementation notes from model through validation |
+| [Joints and connections](docs/JOINTS_AND_CONNECTIONS.md) | Link tree, mechanical connections, joint motion and control |
+| [ROS interfaces](docs/ROS_INTERFACES.md) | Topics, actions and commands to inspect the running robot |
+| [Verification and debugging](docs/VERIFICATION_AND_DEBUGGING.md) | Test checks, observed problems, fixes and follow-up evidence |
 | [Component measurements](docs/COMPONENT_MEASUREMENTS.md) | Dimensions, masses, placements, sensor settings and design reasons |
 | [Project planner](docs/PROJECT_PLANNER.md) | Proposed four-person ownership, dependencies and reviews |
 | [Demo guide](docs/DEMO_GUIDE.md) | Live walkthrough and inspection commands |
