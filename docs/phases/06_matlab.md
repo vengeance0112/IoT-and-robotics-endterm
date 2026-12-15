@@ -9,3 +9,5 @@ The exam simulation runs in Gazebo with ROS 2, Nav2 and MoveIt 2. MATLAB is an o
 Ready keeps the arm above the cube. Grip lowers the end effector to the pickup height. Lift raises it for travel. The yaw angle faces the target, the shoulder and elbow reach its position, and the wrist cancels their combined pitch to keep the palm level. Forward kinematics reconstructs each joint solution and compares the tool-tip position to its target. The MATLAB check covers geometry. Gazebo trials cover contact, friction, base motion and delivery.
 
 ![Verified MATLAB arm poses](../../evidence/matlab-arm-poses.png)
+
+See the [MATLAB folder guide](../../matlab/README.md) for the recorded angles, calculation steps and debugging examples.
