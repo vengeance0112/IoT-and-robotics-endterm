@@ -1,0 +1,32 @@
+00:00  Waiting for localization
+00:07  Navigate to pickup
+00:15  Navigate to pickup reached
+00:16  RGB-D estimate in base frame: x=0.536, y=0.025, z=0.146 m
+00:16  Creep forward until the camera sees a reachable target
+00:17  Move to pre-grasp
+00:21  Approach the cube
+00:24  Close fingers
+00:25  Lift cube
+00:30  Cube remained on the stand. Re-observe after attempt 1
+00:31  Clear camera view
+00:35  RGB-D estimate in base frame: x=0.456, y=0.010, z=0.147 m
+00:35  Move to pre-grasp
+00:39  Approach the cube
+00:41  Close fingers
+00:42  Lift cube
+00:45  Cube lift verified: z=0.234 m
+00:45  Move to carry pose
+00:46  Reverse clear of pickup platform
+00:50  Reach delivery aisle
+01:21  Reach delivery aisle reached
+01:21  Navigate to drop-off
+01:34  Navigate to drop-off reached
+01:34  Lower cube onto the drop-off stand
+01:37  Open fingers
+01:38  Retract arm clear of stand
+01:42  Delivery verified: x=0.428, y=0.730, z=0.140 m
+01:42  Fold arm
+01:45  Reverse clear of delivery platform
+01:48  Return home
+02:40  Return home reached
+02:40  MISSION COMPLETE. Localization reports home error 0.124 m

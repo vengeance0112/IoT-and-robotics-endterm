@@ -1,0 +1,11 @@
+
+	Trial License -- for use to evaluate programs for possible purchase as an end-user only.
+
+[Warning: Unable to obtain a change notification handle for \\wsl.localhost\ubuntu\root\IoT\IoT and Robotics and Tom\matlab.]
+[> In path (line 89)
+In addpath (line 70)]
+26.2.0.3476561 (R2026b) Update 3
+Ready angles [yaw, shoulder, elbow, wrist] in degrees: [0 -24 92.9 -68.9]
+Grip angles [yaw, shoulder, elbow, wrist] in degrees: [0 2.51 47.8 -50.3]
+Lift angles [yaw, shoulder, elbow, wrist] in degrees: [0 -35.5 84.3 -48.8]
+PASS: all three kinematics assertions and figure export completed

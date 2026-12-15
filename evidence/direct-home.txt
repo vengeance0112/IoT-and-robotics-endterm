@@ -1,0 +1,26 @@
+pose {
+  header {
+    stamp {
+      sec: 196
+      nsec: 92000000
+    }
+    data {
+      key: "frame_id"
+      value: "odom"
+    }
+    data {
+      key: "child_frame_id"
+      value: "base_link"
+    }
+  }
+  position {
+    x: -1.5062806361398076
+    y: -1.2170009479852575
+  }
+  orientation {
+    x: 1.0259425460203644e-09
+    y: 2.7007733376373429e-08
+    z: -0.05156611977024847
+    w: 0.9986695826407449
+  }
+}

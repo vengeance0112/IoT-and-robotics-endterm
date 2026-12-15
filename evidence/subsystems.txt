@@ -1,0 +1,88 @@
+robot name is: student_robot
+---------- Successfully Parsed XML ---------------
+root Link: base_link has 8 child(ren)
+    child(1):  camera_link
+        child(1):  camera_optical
+    child(2):  imu_link
+    child(3):  laser_link
+    child(4):  left_front
+    child(5):  left_rear
+    child(6):  arm_mount
+        child(1):  turret
+            child(1):  upper_arm
+                child(1):  forearm
+                    child(1):  palm
+                        child(1):  left_finger
+                        child(2):  right_finger
+    child(7):  right_front
+    child(8):  right_rear
+[INFO] [1797342943.310952678] [_ros2cli_76539]: waiting for service /controller_manager/list_controllers to become available...
+hand_controller         joint_trajectory_controller/JointTrajectoryController  active
+arm_controller          joint_trajectory_controller/JointTrajectoryController  active
+drive                   diff_drive_controller/DiffDriveController              active
+joint_state_broadcaster joint_state_broadcaster/JointStateBroadcaster          active
+
+/clock
+clock:
+  sec: 44
+  nanosec: 44000000
+---
+
+/scan
+stamp:
+  sec: 45
+  nanosec: 300000000
+frame_id: laser_link
+---
+
+/rgbd/image
+stamp:
+  sec: 46
+  nanosec: 626000000
+frame_id: camera_optical
+---
+
+/rgbd/depth_image
+stamp:
+  sec: 49
+  nanosec: 250000000
+frame_id: camera_optical
+---
+
+/rgbd/camera_info
+stamp:
+  sec: 51
+  nanosec: 750000000
+frame_id: camera_optical
+---
+
+/imu
+stamp:
+  sec: 53
+  nanosec: 880000000
+frame_id: imu_link
+---
+
+/drive/odom
+A message was lost!!!
+	total count change:1
+	total count: 1---
+stamp:
+  sec: 55
+  nanosec: 390000000
+frame_id: odom
+---
+
+/joint_states
+A message was lost!!!
+	total count change:1
+	total count: 1---
+stamp:
+  sec: 56
+  nanosec: 710000000
+frame_id: base_link
+---
+active [3]
+/arm_controller/follow_joint_trajectory
+/move_action
+/navigate_to_pose

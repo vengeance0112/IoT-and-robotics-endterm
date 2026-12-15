@@ -1,0 +1,20 @@
+# Phase 1. Robot and world
+
+The four driven wheels sit under a rectangular chassis. A separate upright supports the arm. Xacro gives each link its shape, collision volume and inertia. The arm rotates at yaw, shoulder, elbow and wrist. The two gripper fingers slide toward each other.
+
+```bash
+source env.sh
+xacro src/student_manipulator/description/robot.urdf.xacro > /tmp/stet302_robot.urdf
+check_urdf /tmp/stet302_robot.urdf
+```
+
+In Gazebo, look for the yellow pickup stand, green drop-off stand and red cube. The box dimensions in the SDF world determine the room map.
+
+## Files and dimensions
+
+- `description/robot.urdf.xacro` defines the base, joints, wheels, sensors and gripper.
+- `description/gazebo.xacro` adds the simulation plugins and sensor configuration.
+- `worlds/lab.sdf` defines the room, obstacle, visual X, stands and movable cube.
+- `config/lab.pgm` and `config/lab.yaml` define the map image and its origin. When moving a stand, update the map and the mission goals together.
+
+![The pickup stand, delivery stand and blue X in Gazebo](../images/stations.png)

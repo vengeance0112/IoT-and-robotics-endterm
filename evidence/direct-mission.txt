@@ -1,0 +1,40 @@
+[mission-15] [INFO] [1797347928.536282894] [mission]: Waiting for localization
+[mission-15] [INFO] [1797347936.080722164] [mission]: Navigate to pickup
+[bt_navigator-12] [INFO] [1797347936.084198921] [bt_navigator]: Begin navigating from current location (-1.45, -1.22) to (1.34, -1.22)
+[mission-15] [INFO] [1797347947.165023402] [mission]: Navigate to pickup reached
+[mission-15] [INFO] [1797347948.181081765] [mission]: RGB-D estimate in base frame: x=0.530, y=-0.045, z=0.146 m
+[mission-15] [INFO] [1797347948.181521229] [mission]: Creep forward until the camera sees a reachable target
+[mission-15] [INFO] [1797347949.840119002] [mission]: Move to pre-grasp
+[mission-15] [INFO] [1797347953.357873159] [mission]: Approach the cube
+[mission-15] [INFO] [1797347956.043717363] [mission]: Close fingers
+[mission-15] [INFO] [1797347957.097235536] [mission]: Lift cube
+[mission-15] [INFO] [1797347962.493353169] [mission]: Cube remained on the stand. Re-observe after attempt 1
+[mission-15] [INFO] [1797347963.598244625] [mission]: Clear camera view
+[mission-15] [INFO] [1797347965.006916459] [mission]: RGB-D estimate in base frame: x=0.459, y=-0.035, z=0.147 m
+[mission-15] [INFO] [1797347965.007913978] [mission]: Move to pre-grasp
+[mission-15] [INFO] [1797347968.495976403] [mission]: Approach the cube
+[mission-15] [INFO] [1797347971.200355566] [mission]: Close fingers
+[mission-15] [INFO] [1797347972.203656023] [mission]: Lift cube
+[mission-15] [INFO] [1797347977.597226701] [mission]: Cube remained on the stand. Re-observe after attempt 2
+[mission-15] [INFO] [1797347978.600207621] [mission]: Clear camera view
+[mission-15] [INFO] [1797347982.551307217] [mission]: RGB-D estimate in base frame: x=0.489, y=-0.037, z=0.147 m
+[mission-15] [INFO] [1797347982.551951109] [mission]: Creep forward until the camera sees a reachable target
+[mission-15] [INFO] [1797347983.288291512] [mission]: Move to pre-grasp
+[mission-15] [INFO] [1797347986.776476039] [mission]: Approach the cube
+[mission-15] [INFO] [1797347989.522394900] [mission]: Close fingers
+[mission-15] [INFO] [1797347990.576648706] [mission]: Lift cube
+[mission-15] [INFO] [1797347992.916668710] [mission]: Cube lift verified: z=0.236 m
+[mission-15] [INFO] [1797347992.917189685] [mission]: Move to carry pose
+[mission-15] [INFO] [1797347994.818182910] [mission]: Navigate directly to drop-off
+[bt_navigator-12] [INFO] [1797347994.820654436] [bt_navigator]: Begin navigating from current location (1.39, -1.22) to (-1.36, 1.22)
+[mission-15] [INFO] [1797348043.671928282] [mission]: Navigate directly to drop-off reached
+[mission-15] [INFO] [1797348043.672681416] [mission]: Lower cube onto the drop-off stand
+[mission-15] [INFO] [1797348046.920484518] [mission]: Open fingers
+[mission-15] [INFO] [1797348047.924349117] [mission]: Retract arm clear of stand
+[mission-15] [INFO] [1797348051.187124162] [mission]: Delivery verified: x=-1.785, y=1.270, z=0.140 m
+[mission-15] [INFO] [1797348051.188292774] [mission]: Fold arm
+[mission-15] [INFO] [1797348054.636507570] [mission]: Reverse clear of delivery platform
+[mission-15] [INFO] [1797348055.485879931] [mission]: Return home
+[bt_navigator-12] [INFO] [1797348055.488263119] [bt_navigator]: Begin navigating from current location (-0.94, 1.17) to (-1.45, -1.22)
+[mission-15] [INFO] [1797348102.964084676] [mission]: Return home reached
+[mission-15] [INFO] [1797348102.965142613] [mission]: MISSION COMPLETE. Localization reports home error 0.068 m

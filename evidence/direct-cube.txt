@@ -1,0 +1,28 @@
+pose {
+  header {
+    stamp {
+      sec: 196
+      nsec: 300000000
+    }
+    data {
+      key: "frame_id"
+      value: "lab"
+    }
+    data {
+      key: "child_frame_id"
+      value: "red_cube"
+    }
+  }
+  name: "red_cube"
+  position {
+    x: -1.7847229001983336
+    y: 1.2696493512333469
+    z: 0.13999990611908289
+  }
+  orientation {
+    x: 0.70650045613481072
+    y: -0.029294958596176007
+    z: 0.70649891721195235
+    w: 0.029294894785467998
+  }
+}

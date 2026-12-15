@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<robot name="student_robot">
+  <group name="arm">
+    <joint name="yaw_joint"/><joint name="shoulder_joint"/>
+    <joint name="elbow_joint"/><joint name="wrist_joint"/>
+  </group>
+  <group_state name="travel" group="arm">
+    <joint name="yaw_joint" value="0"/><joint name="shoulder_joint" value="-1.05"/>
+    <joint name="elbow_joint" value="1.05"/><joint name="wrist_joint" value="0"/>
+  </group_state>
+  <disable_collisions link1="base_link" link2="arm_mount" reason="Adjacent"/>
+  <disable_collisions link1="arm_mount" link2="turret" reason="Adjacent"/>
+  <disable_collisions link1="turret" link2="upper_arm" reason="Adjacent"/>
+  <disable_collisions link1="upper_arm" link2="forearm" reason="Adjacent"/>
+  <disable_collisions link1="forearm" link2="palm" reason="Adjacent"/>
+  <disable_collisions link1="palm" link2="left_finger" reason="Adjacent"/>
+  <disable_collisions link1="palm" link2="right_finger" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="right_front" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="right_rear" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="left_front" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="left_rear" reason="Adjacent"/>
+</robot>
