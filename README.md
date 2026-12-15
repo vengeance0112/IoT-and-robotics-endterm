@@ -1,10 +1,14 @@
-# Autonomous Mobile Manipulator with ROS 2
+# Autonomous Mobile Manipulator
 
-STET302 IoT and Robotics group project. The robot drives from the blue X to the yellow stand, finds a red cube using RGB-D, picks it up with a parallel gripper, carries it directly to the green stand, and returns home. The stands are 4.43 m apart. Gazebo models the contacts and gravity during pickup, transport, and release.
+**STET302 IoT and Robotics** · ROS 2 Jazzy · Gazebo Harmonic · Nav2 · MoveIt 2
+
+[Architecture](#end-to-end-architecture) · [Setup](#setup-on-a-new-machine) · [Demo walkthrough](#demo-walkthrough) · [Test results](#verified-results) · [Project files](#repository-guide)
+
+The robot drives from the blue X to the yellow stand, finds a red cube using RGB-D, picks it up with a parallel gripper, carries it directly to the green stand, and returns home. The stands are 4.43 m apart. Gazebo models the contacts and gravity during pickup, transport, and release.
 
 ![Mobile manipulator in Gazebo](docs/images/robot.png)
 
-## Quick results
+## Verified results
 
 Three fresh headless Gazebo runs completed on the final grasp configuration. Each succeeded on its first physical pickup attempt and completed delivery and return. Timing is wall-clock elapsed time from the mission's first log to completion.
 
@@ -15,6 +19,139 @@ Three fresh headless Gazebo runs completed on the final grasp configuration. Eac
 | 3 | First attempt | 9.8 cm | 2.6 cm | 2:38 |
 
 Position errors are distances measured from Gazebo poses to the center of the green stand or blue X. They are separate from AMCL's localization estimate. See the [timelines, calculations and raw logs](docs/GRASP_VERIFICATION.md).
+
+## End-to-end architecture
+
+The launch starts the simulation and autonomy stack. The robot uses LiDAR to estimate its position on a prebuilt map, and RGB-D to locate the cube relative to its base. Separate feedback paths confirm whether the navigation goal finished, whether the gripper lifted the object, and where the cube settled after release.
+
+```mermaid
+flowchart TD
+    subgraph Start["1 · Launch and model"]
+        direction LR
+        START["run_demo.sh"] --> LAUNCH["demo.launch.py"]
+        URDF["Robot Xacro and joint definitions"] --> RSP["Robot state publisher"]
+        WORLD["Room SDF and robot model"] --> GZ["Gazebo physics"]
+        LAUNCH --> RSP
+        LAUNCH --> GZ
+    end
+
+    subgraph Sense["2 · Sensors and pose estimation"]
+        direction LR
+        BRIDGE["ROS ↔ Gazebo bridge"]
+        CLOCK["ROS simulation clock"]
+        AMCL["AMCL localization"]
+        MAP["Map server and room map"]
+        TF["TF · map → odom → base and sensors"]
+        RGBD["Cube detector · red pixels and depth"]
+        TARGET["Cube position in base frame"]
+        IMU["IMU topic for inspection"]
+        BRIDGE --> CLOCK
+        BRIDGE -->|Scan| AMCL
+        MAP --> AMCL
+        AMCL -->|Map to odom| TF
+        BRIDGE -->|Gazebo odometry transform| TF
+        BRIDGE -->|Color, depth and camera calibration| RGBD
+        BRIDGE --> IMU
+        TF --> RGBD
+        RGBD --> TARGET
+    end
+
+    subgraph Decide["3 · Mission and planning"]
+        direction LR
+        READY["Localization and active navigator"]
+        MISSION["Mission coordinator"]
+        NAV["Nav2 global planner and local controller"]
+        IK["Geometric arm target calculation"]
+        MOVEIT["MoveIt and OMPL trajectory planning"]
+        READY --> MISSION
+        MISSION -->|Pickup, direct delivery, home| NAV
+        MISSION -->|Pre-grasp, lift, carry and place| IK
+        IK --> MOVEIT
+        NAV -->|Navigation result| MISSION
+        MOVEIT -->|Motion result| MISSION
+    end
+
+    subgraph Act["4 · Control and physical feedback"]
+        direction LR
+        DRIVE["Drive controller · four wheels"]
+        ARM["Arm trajectory controller · four joints"]
+        HAND["Hand trajectory controller · two fingers"]
+        CONTROL["Gazebo ros2_control interface"]
+        JOINTS["Joint-state broadcaster"]
+        CHECK["Measured lift, payload retention and release"]
+        DRIVE --> CONTROL
+        ARM --> CONTROL
+        HAND --> CONTROL
+        CONTROL --> JOINTS
+    end
+
+    subgraph Observe["5 · Operator display"]
+        direction LR
+        RVIZ["RViz · model, map, scan and navigation path"]
+        LOG["Terminal · mission stages and measured results"]
+    end
+
+    LAUNCH --> READY
+    GZ -->|Clock, scan, RGB-D, IMU and poses| BRIDGE
+    CLOCK --> MISSION
+    RSP -->|Robot link frames| TF
+    JOINTS -->|Joint positions| RSP
+    JOINTS --> MOVEIT
+    TF --> READY
+    TF --> NAV
+    MAP --> NAV
+    BRIDGE -->|Scan for obstacles| NAV
+    TARGET --> MISSION
+    NAV -->|Stamped velocity| DRIVE
+    MISSION -->|Local alignment and stand clearance| DRIVE
+    MOVEIT -->|Arm trajectory| ARM
+    MISSION -->|Open and close| HAND
+    CONTROL -->|Wheel, arm and finger commands| GZ
+    BRIDGE -->|Cube pose used for verification| CHECK
+    CHECK -->|Confirmed or retry| MISSION
+    TF --> RVIZ
+    MAP --> RVIZ
+    NAV --> RVIZ
+    BRIDGE -->|Scan| RVIZ
+    MISSION --> LOG
+
+    classDef simulation fill:#17465c,stroke:#69c5e4,color:#fff
+    classDef decision fill:#264d3b,stroke:#78dba9,color:#fff
+    classDef evidence fill:#55382a,stroke:#f4bf78,color:#fff
+    class GZ,BRIDGE,CONTROL simulation
+    class MISSION,NAV,MOVEIT decision
+    class CHECK,RVIZ,LOG evidence
+```
+
+### Mission sequence and retry behavior
+
+```mermaid
+flowchart TD
+    A["Wait for localization and Nav2"] --> B["Drive from the X to the yellow stand"]
+    B --> C["Use RGB-D to center the cube"]
+    C --> D["Lower gripper, close, settle and lift"]
+    D --> E{"Cube rose in Gazebo?"}
+    E -->|Yes| F["Carry pose and one direct Nav2 goal to green"]
+    E -->|Miss with attempts remaining| C
+    E -->|Attempts exhausted| X["Report failure and stop the base"]
+    F --> G["Check that the cube is still held"]
+    G --> H["Lower, release and retract"]
+    H --> I{"Cube settled on the stand?"}
+    I -->|Yes| J["Clear the stand and drive to the X"]
+    I -->|No| X
+    J --> K["Report mission completion"]
+```
+
+<details>
+<summary><strong>How the coordinate frames fit together</strong></summary>
+
+- **`map`** is the room frame. AMCL publishes the transform from `map` to `odom`.
+- **`odom`** tracks local motion. The demo bridges the simulated odometry transform to `base_link`.
+- **`base_link`** moves with the chassis. Robot state publisher supplies the wheel, arm, finger and sensor frames.
+- **`camera_optical`** uses Z as its forward direction. The detector projects pixels and depth into this frame and uses TF to send the resulting point to the mission in `base_link`.
+- **Gazebo cube pose** supplies physical verification of the lift and placement. RGB-D supplies the grasp target.
+
+</details>
 
 ## Setup on a new machine
 
@@ -76,7 +213,8 @@ Wait for localization and controller activation. Keep the terminal visible for p
 
 From a second terminal in the project root, run `./check_demo.sh` while the simulation is active. It checks model parsing, controllers, sensor messages and action servers. For individual ROS commands, run `source env.sh` in that terminal first.
 
-### Troubleshooting
+<details>
+<summary><strong>Troubleshooting startup, discovery and grasping</strong></summary>
 
 - **Dependency key or apt package missing.** Confirm the host uses Ubuntu 24.04 and the Jazzy repository is enabled. Run `sudo apt update` and retry rosdep.
 - **Package found under the old name.** Use a fresh clone or fresh build directories. Build the `mobile_manipulator_demo` package and source its overlay.
@@ -85,23 +223,53 @@ From a second terminal in the project root, run `./check_demo.sh` while the simu
 - **Clock or transform errors.** Stop earlier launch sessions for this project and close their Gazebo servers before starting a clean run.
 - **A grasp retries.** Read the attempt number, camera estimate and physical lift check in the terminal. The mission can attempt the grasp up to three times.
 
-## How the system moves the cube
+</details>
 
-```mermaid
-flowchart LR
-    S["Gazebo sensors"] --> L["LiDAR and localization"]
-    S --> V["RGB-D cube detector"]
-    L --> N["Nav2 and drive controller"]
-    V --> M["Mission coordinator"]
-    M --> N
-    M --> A["MoveIt and joint controllers"]
-    N --> G["Gazebo robot"]
-    A --> G
-    G --> C["Physical lift and release checks"]
-    C --> M
+## Demo walkthrough
+
+![Gazebo room with the blue X, yellow pickup stand and green delivery stand](docs/images/stations.png)
+
+| When | What you see in Gazebo | What to check in the terminal or RViz |
+| --- | --- | --- |
+| Startup | Robot sits on the blue X | Navigator activates and the robot appears in the map frame |
+| Pickup approach | Robot reaches yellow and aligns to the cube | RGB-D estimate and grasp attempt number |
+| Grasp | Fingers close and the arm raises the cube | `Cube lift verified` and the measured height |
+| Transport | Robot carries the cube across the room directly to green | One direct delivery goal |
+| Release | Fingers open and the arm retracts | `Delivery verified` with the settled cube position |
+| Finish | Robot returns to the blue X | `MISSION COMPLETE` and estimated home error |
+
+<details>
+<summary><strong>Inspect the running system from another terminal</strong></summary>
+
+From the project root, run:
+
+```bash
+./check_demo.sh
+source env.sh
+ros2 control list_controllers
+ros2 lifecycle get /bt_navigator
+ros2 action list -t
+ros2 topic echo /mission/status
 ```
 
-The cube detector uses RGB-D to choose the target. Gazebo pose data verifies the lift and placement. AMCL uses LiDAR and simulated odometry in a prebuilt map. The IMU is published as a separate stream. The scene uses one cube of known color and size.
+Press Ctrl+C to stop the status subscriber. To check the cube position separately, run `ros2 topic echo /cube_pose --once`. Use `./run_demo.sh mission:=false` for subsystem inspection without starting the automatic mission.
+
+</details>
+
+<details>
+<summary><strong>See the recorded milestone times</strong></summary>
+
+Times below are elapsed from the first mission log in each fresh headless Gazebo run.
+
+| Run | At pickup | Lift verified | At drop-off | Release verified | Home |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [1](evidence/repeatability/F-1.log) | 0:22 | 0:38 | 1:39 | 1:47 | 2:43 |
+| [2](evidence/repeatability/F-2.log) | 0:21 | 0:37 | 1:30 | 1:37 | 2:33 |
+| [3](evidence/repeatability/F-3.log) | 0:22 | 0:38 | 1:33 | 1:41 | 2:38 |
+
+For the error calculations and links to the final cube and robot poses, see the [grasp verification report](docs/GRASP_VERIFICATION.md).
+
+</details>
 
 ## Repository guide
 
