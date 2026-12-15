@@ -1,8 +1,8 @@
 # Autonomous Mobile Manipulator
 
-**STET302 IoT and Robotics** · ROS 2 Jazzy · Gazebo Harmonic · Nav2 · MoveIt 2
+**STET302 IoT and Robotics** Â· ROS 2 Jazzy Â· Gazebo Harmonic Â· Nav2 Â· MoveIt 2
 
-[Architecture](#end-to-end-architecture) · [Setup](#setup-on-a-new-machine) · [Demo walkthrough](#demo-walkthrough) · [Test results](#verified-results) · [Project files](#repository-guide)
+[Architecture](#end-to-end-architecture) Â· [Setup](#setup-on-a-new-machine) Â· [Demo walkthrough](#demo-walkthrough) Â· [Test results](#verified-results) Â· [Project files](#repository-guide)
 
 The robot drives from the blue X to the yellow stand, finds a red cube using RGB-D, picks it up with a parallel gripper, carries it directly to the green stand, and returns home. The stands are 4.43 m apart. Gazebo models the contacts and gravity during pickup, transport, and release.
 
@@ -26,7 +26,7 @@ The launch starts the simulation and autonomy stack. The robot uses LiDAR to est
 
 ```mermaid
 flowchart TD
-    subgraph Start["1 · Launch and model"]
+    subgraph Start["1 Â· Launch and model"]
         direction LR
         START["run_demo.sh"] --> LAUNCH["demo.launch.py"]
         URDF["Robot Xacro and joint definitions"] --> RSP["Robot state publisher"]
@@ -35,14 +35,14 @@ flowchart TD
         LAUNCH --> GZ
     end
 
-    subgraph Sense["2 · Sensors and pose estimation"]
+    subgraph Sense["2 Â· Sensors and pose estimation"]
         direction LR
-        BRIDGE["ROS ↔ Gazebo bridge"]
+        BRIDGE["ROS â†” Gazebo bridge"]
         CLOCK["ROS simulation clock"]
         AMCL["AMCL localization"]
         MAP["Map server and room map"]
-        TF["TF · map → odom → base and sensors"]
-        RGBD["Cube detector · red pixels and depth"]
+        TF["TF Â· map â†’ odom â†’ base and sensors"]
+        RGBD["Cube detector Â· red pixels and depth"]
         TARGET["Cube position in base frame"]
         IMU["IMU topic for inspection"]
         BRIDGE --> CLOCK
@@ -56,7 +56,7 @@ flowchart TD
         RGBD --> TARGET
     end
 
-    subgraph Decide["3 · Mission and planning"]
+    subgraph Decide["3 Â· Mission and planning"]
         direction LR
         READY["Localization and active navigator"]
         MISSION["Mission coordinator"]
@@ -71,11 +71,11 @@ flowchart TD
         MOVEIT -->|Motion result| MISSION
     end
 
-    subgraph Act["4 · Control and physical feedback"]
+    subgraph Act["4 Â· Control and physical feedback"]
         direction LR
-        DRIVE["Drive controller · four wheels"]
-        ARM["Arm trajectory controller · four joints"]
-        HAND["Hand trajectory controller · two fingers"]
+        DRIVE["Drive controller Â· four wheels"]
+        ARM["Arm trajectory controller Â· four joints"]
+        HAND["Hand trajectory controller Â· two fingers"]
         CONTROL["Gazebo ros2_control interface"]
         JOINTS["Joint-state broadcaster"]
         CHECK["Measured lift, payload retention and release"]
@@ -85,10 +85,10 @@ flowchart TD
         CONTROL --> JOINTS
     end
 
-    subgraph Observe["5 · Operator display"]
+    subgraph Observe["5 Â· Operator display"]
         direction LR
-        RVIZ["RViz · model, map, scan and navigation path"]
-        LOG["Terminal · mission stages and measured results"]
+        RVIZ["RViz Â· model, map, scan and navigation path"]
+        LOG["Terminal Â· mission stages and measured results"]
     end
 
     LAUNCH --> READY
@@ -281,6 +281,7 @@ For the error calculations and links to the final cube and robot poses, see the 
 | [ROS interfaces](docs/ROS_INTERFACES.md) | Topics, actions and commands to inspect the running robot |
 | [Verification and debugging](docs/VERIFICATION_AND_DEBUGGING.md) | Test checks, observed problems, fixes and follow-up evidence |
 | [Parts and degrees of freedom](docs/PARTS_AND_DOF.md) | Part-by-part dimensions, masses, sensors, and movement count |
+| [Calculations and theory](docs/calculations.md) | Worked examples for drive, perception, arm kinematics, grasping, and test results |
 | [Component measurements](docs/COMPONENT_MEASUREMENTS.md) | Dimensions, masses, placements, sensor settings and design reasons |
 | [Project planner](docs/PROJECT_PLANNER.md) | Proposed four-person ownership, dependencies and reviews |
 | [Demo guide](docs/DEMO_GUIDE.md) | Live walkthrough and inspection commands |
