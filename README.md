@@ -185,6 +185,7 @@ For the error calculations and links to the final cube and robot poses, see the 
 | [System architecture](docs/01_ARCHITECTURE.md) | Build order, data flow and mission states |
 | [Build phases](PHASES.md) | Implementation notes from model through validation |
 | [Joints and connections](docs/JOINTS_AND_CONNECTIONS.md) | Link tree, mechanical connections, joint motion and control |
+| [Command reference](docs/command.md) | Linux, ROS 2, and Gazebo commands for running and debugging the demo |
 | [ROS interfaces](docs/ROS_INTERFACES.md) | Topics, actions and commands to inspect the running robot |
 | [Verification and debugging](docs/VERIFICATION_AND_DEBUGGING.md) | Test checks, observed problems, fixes and follow-up evidence |
 | [Parts and degrees of freedom](docs/PARTS_AND_DOF.md) | Part-by-part dimensions, masses, sensors, and movement count |
