@@ -4,30 +4,30 @@
 
 [Mission flow](#autonomous-mission-flowchart) Â· [Setup](#setup-on-a-new-machine) Â· [Demo walkthrough](#demo-walkthrough) Â· [Test results](#verified-results) Â· [Project files](#repository-guide)
 
-The robot drives from the blue X to the yellow stand, finds a red cube using RGB-D, picks it up with a parallel gripper, carries it directly to the green stand, and returns home. The stands are 4.43 m apart. Gazebo models the contacts and gravity during pickup, transport, and release.
+The robot leaves the blue X and drives around a gray obstacle to the yellow stand. It finds the red cube with RGB-D, lifts it with a parallel gripper, delivers it to the green stand, and returns home. The stands are 4.43 m apart. Gazebo models the contacts and gravity during pickup, transport, and release.
 
-![Mobile manipulator in Gazebo](docs/images/robot.png)
+![Mobile manipulator driving beside the gray obstacle in Gazebo](docs/images/robot.png)
 
 ## Verified results
 
-Three fresh headless Gazebo runs completed on the final grasp configuration. Each succeeded on its first physical pickup attempt and completed delivery and return. Timing is wall-clock elapsed time from the mission's first log to completion.
+Three fresh Gazebo runs completed with the gray box blocking the straight pickup line. Each run picked up the cube on attempt 1, delivered it to green, and returned to X.
 
-| Run | Pickup | Drop-off error | Return-to-X error | Time |
-| --- | --- | ---: | ---: | ---: |
-| 1 | First attempt | 10.7 cm | 4.6 cm | 2:43 |
-| 2 | First attempt | 8.8 cm | 5.3 cm | 2:33 |
-| 3 | First attempt | 9.8 cm | 2.6 cm | 2:38 |
+| Run | Successful pickup attempt | Lift height | Drop-off error | Return-to-X error | Total time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [1](evidence/obstacle-trials/run-1.log) | 1 | 23.8 cm | 8.3 cm | 6.1 cm | 2:46 |
+| [2](evidence/obstacle-trials/run-2.log) | 1 | 23.8 cm | 10.0 cm | 4.8 cm | 2:43 |
+| [3](evidence/obstacle-trials/run-3.log) | 1 | 23.9 cm | 9.0 cm | 5.5 cm | 2:39 |
 
-Position errors are distances measured from Gazebo poses to the center of the green stand or blue X. They are separate from AMCL's localization estimate. See the [timelines, calculations and raw logs](docs/GRASP_VERIFICATION.md).
+Position errors use final Gazebo poses. See the [route measurements and raw logs](docs/OBSTACLE_VERIFICATION.md).
 
 ## Autonomous mission flowchart
 
-The robot leaves the blue X, picks up the red cube from the yellow stand, carries it directly to the green stand, and returns to the X.
+The robot leaves the blue X, drives around the obstacle, picks up the red cube from the yellow stand, carries it directly to the green stand, and returns to the X.
 
 ```mermaid
 flowchart TD
     START(["Start at the blue X"]) --> READY["Wait for localization and Nav2"]
-    READY --> PICKUP["Drive to the yellow pickup stand"]
+    READY --> PICKUP["Drive around the box to the yellow stand"]
     PICKUP --> ALIGN["Find the cube with RGB-D and center the base"]
     ALIGN --> GRASP["Lower the gripper, close the fingers, and lift"]
     GRASP --> LIFT{"Did the cube rise?"}
@@ -132,13 +132,22 @@ From a second terminal in the project root, run `./check_demo.sh` while the simu
 
 </details>
 
+## Obstacle detour
+
+The gray box blocks the straight line from home to the pickup goal. The room map marks its footprint as occupied, and live LiDAR scans feed the Nav2 costmaps. Nav2 chooses a path through the open aisle inside the room after receiving the pickup goal.
+
+![Recorded Nav2 plan and driven base track around the gray box](evidence/obstacle-route.png)
+
+See the [detour setup, measurements and test evidence](docs/OBSTACLE_VERIFICATION.md).
+
 ## Demo walkthrough
 
-![Gazebo room with the blue X, yellow pickup stand and green delivery stand](docs/images/stations.png)
+![Gazebo room with the blue X, gray obstacle, yellow pickup stand and green delivery stand](docs/images/stations.png)
 
 | When | What you see in Gazebo | What to check in the terminal or RViz |
 | --- | --- | --- |
 | Startup | Robot sits on the blue X | Navigator activates and the robot appears in the map frame |
+| Obstacle detour | Robot goes around the gray box | Check the planned path and LiDAR scan in RViz |
 | Pickup approach | Robot reaches yellow and aligns to the cube | RGB-D estimate and grasp attempt number |
 | Grasp | Fingers close and the arm raises the cube | `Cube lift verified` and the measured height |
 | Transport | Robot carries the cube across the room directly to green | One direct delivery goal |
@@ -166,15 +175,15 @@ Press Ctrl+C to stop the status subscriber. To check the cube position separatel
 <details>
 <summary><strong>See the recorded milestone times</strong></summary>
 
-Times below are elapsed from the first mission log in each fresh headless Gazebo run.
+Times are elapsed from the first mission log in each fresh Gazebo run.
 
-| Run | At pickup | Lift verified | At drop-off | Release verified | Home |
+| Run | Pickup arrival | Lift verified | Delivery arrival | Placement verified | Home |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [1](evidence/repeatability/F-1.log) | 0:22 | 0:38 | 1:39 | 1:47 | 2:43 |
-| [2](evidence/repeatability/F-2.log) | 0:21 | 0:37 | 1:30 | 1:37 | 2:33 |
-| [3](evidence/repeatability/F-3.log) | 0:22 | 0:38 | 1:33 | 1:41 | 2:38 |
+| 1 | 0:33 | 0:48 | 1:44 | 1:51 | 2:46 |
+| 2 | 0:28 | 0:43 | 1:39 | 1:46 | 2:43 |
+| 3 | 0:29 | 0:43 | 1:36 | 1:44 | 2:39 |
 
-For the error calculations and links to the final cube and robot poses, see the [grasp verification report](docs/GRASP_VERIFICATION.md).
+See the [obstacle verification report](docs/OBSTACLE_VERIFICATION.md) for linked logs and measurement details.
 
 </details>
 
@@ -193,5 +202,6 @@ For the error calculations and links to the final cube and robot poses, see the 
 | [Component measurements](docs/COMPONENT_MEASUREMENTS.md) | Dimensions, masses, placements, sensor settings and design reasons |
 | [Project planner](docs/PROJECT_PLANNER.md) | Proposed four-person ownership, dependencies and reviews |
 | [Demo guide](docs/DEMO_GUIDE.md) | Live walkthrough and inspection commands |
-| [Verification report](docs/GRASP_VERIFICATION.md) | Results, intermediate timings and evidence links |
+| [Obstacle verification](docs/OBSTACLE_VERIFICATION.md) | Current layout, route, live LiDAR and full mission results |
+| [Grasp tuning report](docs/GRASP_VERIFICATION.md) | Historical grasp benchmark and raw evidence |
 | [MATLAB arm walkthrough](docs/phases/06_matlab.md) | Ready, grip and lift positions |

@@ -1,5 +1,7 @@
 # Simulation test report
 
+See the [current obstacle detour results](OBSTACLE_VERIFICATION.md) for the revised room. The integration trials below document the earlier layout.
+
 Environment: Ubuntu 24.04 under WSL 2, ROS 2 Jazzy, Gazebo Harmonic 8.15.0. The runnable subsystem checks are in `check_demo.sh` and the captured output is in `evidence/subsystems.txt`.
 
 | Check | Observed result | Evidence |
@@ -11,8 +13,8 @@ Environment: Ubuntu 24.04 under WSL 2, ROS 2 Jazzy, Gazebo Harmonic 8.15.0. The 
 | Nav2 and localization | Pass for pickup. AMCL, map server, planner, controller and navigator reached active state. | Trial 09 summary below |
 | RGB-D detection | Pass. Trial 09 estimated a target of (0.429, -0.026, 0.148) m in the base frame. | Trial 09 summary below |
 | MoveIt execution | Pass. Planned and executed approach, lift and carry motions. | Trial 09 summary below |
-| Physical grasp | Pass on observed runs. The cube center rose from about 0.140 m to 0.237 m in trial 05 and 0.236 m in trial 09. | Trial 05 and 09 summaries below, evidence/gazebo-pickup.png |
-| Graphical tools | Gazebo and RViz opened over WSLg. | evidence/gazebo-pickup.png, evidence/rviz.png |
+| Physical grasp | Pass on observed runs. The cube center rose from about 0.140 m to 0.237 m in trial 05 and 0.236 m in trial 09. | Trial 05 and 09 summaries below, evidence/before-obstacle-move/gazebo-pickup.png |
+| Graphical tools | Gazebo and RViz opened over WSLg. | evidence/before-obstacle-move/gazebo-pickup.png, evidence/before-obstacle-move/rviz.png |
 | MATLAB visual walkthrough | Passed on Windows in MATLAB R2026b Update 3. All three forward-kinematics checks passed at a tolerance of 1e-8 m. The figure exported. | evidence/matlab-test.log, evidence/matlab-arm-poses.png |
 
 ## Integration trials

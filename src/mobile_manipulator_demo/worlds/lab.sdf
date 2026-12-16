@@ -180,7 +180,7 @@
     </model>
     <model name="obstacle">
       <static>true</static>
-      <pose>0.9 1.52 0.27 0 0 0</pose>
+      <pose>-0.15 -1.22 0.27 0 0 0</pose>
       <link name="body">
         <collision name="collision">
           <geometry>

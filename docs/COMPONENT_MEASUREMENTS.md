@@ -58,7 +58,7 @@ Coordinates are Gazebo world positions. Static fixtures have no explicit mass an
 | Floor | 1 | 5.300 × 4.300 × 0.100 | (0, 0, −0.050) | Static support, with the top at Z = 0 |
 | North and south walls | 2 | 5.150 × 0.150 × 0.540 | (0, ±2.000, 0.270) | Static boundaries for range sensing and navigation |
 | East and west walls | 2 | 0.150 × 4.000 × 0.540 | (±2.500, 0, 0.270) | Static boundaries for range sensing and navigation |
-| Obstacle | 1 | 0.500 × 0.550 × 0.540 | (0.900, 1.520, 0.270) | Static occupied region for route planning |
+| Obstacle | 1 | 0.500 × 0.550 × 0.540 | (-0.150, -1.220, 0.270) | Blocks the straight pickup line and leaves an aisle on the room-interior side |
 | Yellow pickup stand | 1 | 0.290 × 0.360 × 0.115 | (1.850, −1.220, 0.0575) | Static support at the arm's pickup height |
 | Green delivery stand | 1 | 0.320 × 0.400 × 0.115 | (−1.850, 1.220, 0.0575) | Static support with a larger landing area |
 | Red cube | 1 | 0.050 × 0.050 × 0.050 | Spawn at (1.820, −1.220, 0.1405) | 0.023 kg, movable payload sized for the gripper |

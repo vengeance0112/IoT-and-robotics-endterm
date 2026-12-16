@@ -1,0 +1,634 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-16-22-04-23-581425-Vengeance-3603
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz-1]: process started with pid [3626]
+[INFO] [robot_state_publisher-2]: process started with pid [3627]
+[INFO] [create-3]: process started with pid [3628]
+[INFO] [parameter_bridge-4]: process started with pid [3629]
+[INFO] [spawner-5]: process started with pid [3630]
+[INFO] [map_server-6]: process started with pid [3631]
+[INFO] [amcl-7]: process started with pid [3632]
+[INFO] [planner_server-8]: process started with pid [3633]
+[INFO] [controller_server-9]: process started with pid [3634]
+[INFO] [bt_navigator-10]: process started with pid [3635]
+[INFO] [lifecycle_manager-11]: process started with pid [3636]
+[INFO] [move_group-12]: process started with pid [3637]
+[INFO] [mission-13]: process started with pid [3638]
+[robot_state_publisher-2] [WARN] [1797438864.254883051] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1797438864.255046370] [robot_state_publisher]: Robot initialized
+[planner_server-8] [INFO] [1797438864.284615578] [planner_server]:
+[planner_server-8] 	planner_server lifecycle node launched.
+[planner_server-8] 	Waiting on external lifecycle transitions to activate
+[planner_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-11] [INFO] [1797438864.285769383] [lifecycle_manager]: Creating
+[planner_server-8] [INFO] [1797438864.286409067] [planner_server]: Creating
+[create-3] [INFO] [1797438864.295142944] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[lifecycle_manager-11] [INFO] [1797438864.296695415] [lifecycle_manager]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-6] [INFO] [1797438864.302751227] [map_server]:
+[map_server-6] 	map_server lifecycle node launched.
+[map_server-6] 	Waiting on external lifecycle transitions to activate
+[map_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-9] [INFO] [1797438864.302880705] [controller_server]:
+[controller_server-9] 	controller_server lifecycle node launched.
+[controller_server-9] 	Waiting on external lifecycle transitions to activate
+[controller_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-6] [INFO] [1797438864.302943867] [map_server]: Creating
+[amcl-7] [INFO] [1797438864.305151915] [amcl]:
+[amcl-7] 	amcl lifecycle node launched.
+[amcl-7] 	Waiting on external lifecycle transitions to activate
+[amcl-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-8] [INFO] [1797438864.305610220] [global_costmap.global_costmap]:
+[planner_server-8] 	global_costmap lifecycle node launched.
+[planner_server-8] 	Waiting on external lifecycle transitions to activate
+[planner_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-8] [INFO] [1797438864.306014331] [global_costmap.global_costmap]: Creating Costmap
+[amcl-7] [INFO] [1797438864.306380933] [amcl]: Creating
+[controller_server-9] [INFO] [1797438864.306536886] [controller_server]: Creating controller server
+[bt_navigator-10] [INFO] [1797438864.309052043] [bt_navigator]:
+[bt_navigator-10] 	bt_navigator lifecycle node launched.
+[bt_navigator-10] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-10] [INFO] [1797438864.310555181] [bt_navigator]: Creating
+[controller_server-9] [INFO] [1797438864.329469454] [local_costmap.local_costmap]:
+[controller_server-9] 	local_costmap lifecycle node launched.
+[controller_server-9] 	Waiting on external lifecycle transitions to activate
+[controller_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-9] [INFO] [1797438864.330077291] [local_costmap.local_costmap]: Creating Costmap
+[move_group-12] [INFO] [1797438864.354936556] [move_group.moveit.moveit.ros.rdf_loader]: Loaded robot model in 0 seconds
+[move_group-12] [INFO] [1797438864.355131087] [move_group.moveit.moveit.core.robot_model]: Loading robot model 'student_robot'...
+[move_group-12] [INFO] [1797438864.355158723] [move_group.moveit.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[move_group-12] [WARN] [1797438864.357224852] [move_group.moveit.moveit.ros.robot_model_loader]: No kinematics plugins defined. Fill and load kinematics.yaml!
+[move_group-12] [INFO] [1797438864.386421600] [move_group.moveit.moveit.ros.moveit_cpp]: Listening to 'joint_states' for joint states
+[move_group-12] [INFO] [1797438864.389159909] [move_group.moveit.moveit.ros.current_state_monitor]: Listening to joint states on topic 'joint_states'
+[move_group-12] [INFO] [1797438864.397157386] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to '/attached_collision_object' for attached collision objects
+[move_group-12] [INFO] [1797438864.398843045] [move_group.moveit.moveit.ros.planning_scene_monitor]: Publishing maintained planning scene on 'monitored_planning_scene'
+[move_group-12] [INFO] [1797438864.399031226] [move_group.moveit.moveit.ros.planning_scene_monitor]: Starting planning scene monitor
+[move_group-12] [INFO] [1797438864.400071128] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to '/planning_scene'
+[move_group-12] [INFO] [1797438864.400110856] [move_group.moveit.moveit.ros.planning_scene_monitor]: Starting world geometry update monitor for collision objects, attached objects, octomap updates.
+[move_group-12] [INFO] [1797438864.401069000] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to 'collision_object'
+[move_group-12] [INFO] [1797438864.401837864] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to 'planning_scene_world' for planning scene world geometry
+[move_group-12] [WARN] [1797438864.402094354] [move_group.moveit.moveit.ros.occupancy_map_monitor]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead
+[move_group-12] [ERROR] [1797438864.402118487] [move_group.moveit.moveit.ros.occupancy_map_monitor]: No 3D sensor plugin(s) defined for octomap updates
+[lifecycle_manager-11] [INFO] [1797438864.420137090] [lifecycle_manager]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-11] [INFO] [1797438864.420205718] [lifecycle_manager]: [34m[1mConfiguring map_server[0m[0m
+[move_group-12] [INFO] [1797438864.424272656] [move_group.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'OMPL'
+[move_group-12] [INFO] [1797438864.425206186] [move_group]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-12] [INFO] [1797438864.426002368] [move_group]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-12] [INFO] [1797438864.426038110] [move_group]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-12] [INFO] [1797438864.426383692] [move_group]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-12] [INFO] [1797438864.426412890] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-12] [INFO] [1797438864.426436827] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-12] [INFO] [1797438864.426440433] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-12] [INFO] [1797438864.426447676] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-12] [INFO] [1797438864.427264128] [move_group]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-12] [INFO] [1797438864.429966387] [move_group]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-12] [INFO] [1797438864.430015197] [move_group]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-12] [INFO] [1797438864.433423836] [move_group]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-12] [INFO] [1797438864.469796679] [move_group.moveit.moveit.plugins.simple_controller_manager]: Added FollowJointTrajectory controller for arm_controller
+[move_group-12] [INFO] [1797438864.470013493] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438864.470052060] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438864.470945738] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Trajectory execution is not managing controllers
+[move_group-12] [INFO] [1797438864.470983175] [move_group]: MoveGroup debug mode is ON
+[spawner-5] [INFO] [1797438864.511066332] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[move_group-12] [INFO] [1797438864.512773904] [move_group.moveit.moveit.ros.move_group.executable]:
+[move_group-12]
+[move_group-12] ********************************************************
+[move_group-12] * MoveGroup using:
+[move_group-12] *     - apply_planning_scene_service
+[move_group-12] *     - clear_octomap_service
+[move_group-12] *     - get_group_urdf
+[move_group-12] *     - load_geometry_from_file
+[move_group-12] *     - CartesianPathService
+[move_group-12] *     - execute_trajectory_action
+[move_group-12] *     - get_planning_scene_service
+[move_group-12] *     - kinematics_service
+[move_group-12] *     - move_action
+[move_group-12] *     - motion_plan_service
+[move_group-12] *     - query_planners_service
+[move_group-12] *     - state_validation_service
+[move_group-12] *     - save_geometry_to_file
+[move_group-12] ********************************************************
+[move_group-12]
+[move_group-12] [INFO] [1797438864.512846733] [move_group.moveit.moveit.ros.move_group.context]: MoveGroup context using pipeline ompl
+[move_group-12] [INFO] [1797438864.512859544] [move_group.moveit.moveit.ros.move_group.context]: MoveGroup context initialization complete
+[move_group-12] [96mLoading 'move_group/ApplyPlanningSceneService'...[0m
+[move_group-12] [96mLoading 'move_group/ClearOctomapService'...[0m
+[move_group-12] [96mLoading 'move_group/GetUrdfService'...[0m
+[move_group-12] [96mLoading 'move_group/LoadGeometryFromFileService'...[0m
+[move_group-12] [96mLoading 'move_group/MoveGroupCartesianPathService'...[0m
+[move_group-12] [96mLoading 'move_group/MoveGroupExecuteTrajectoryAction'...[0m
+[move_group-12] [96mLoading 'move_group/MoveGroupGetPlanningSceneService'...[0m
+[move_group-12] [96mLoading 'move_group/MoveGroupKinematicsService'...[0m
+[move_group-12] [96mLoading 'move_group/MoveGroupMoveAction'...[0m
+[move_group-12] [96mLoading 'move_group/MoveGroupPlanService'...[0m
+[move_group-12] [96mLoading 'move_group/MoveGroupQueryPlannersService'...[0m
+[move_group-12] [96mLoading 'move_group/MoveGroupStateValidationService'...[0m
+[move_group-12] [96mLoading 'move_group/SaveGeometryToFileService'...[0m
+[move_group-12]
+[move_group-12] [92mYou can start planning now![0m
+[move_group-12]
+[map_server-6] [INFO] [1797438864.602684725] [map_server]: Configuring
+[map_server-6] [INFO] [1797438864.602831575] [map_io]: Loading yaml file: /tmp/stet302-obstacle-test/install/mobile_manipulator_demo/share/mobile_manipulator_demo/config/lab.yaml
+[map_server-6] [INFO] [1797438864.603206890] [map_io]: resolution: 0.025
+[map_server-6] [INFO] [1797438864.603218673] [map_io]: origin[0]: -2.8
+[map_server-6] [INFO] [1797438864.603223861] [map_io]: origin[1]: -2.3
+[map_server-6] [INFO] [1797438864.603229204] [map_io]: origin[2]: 0
+[map_server-6] [INFO] [1797438864.603234043] [map_io]: free_thresh: 0.25
+[map_server-6] [INFO] [1797438864.603238707] [map_io]: occupied_thresh: 0.65
+[map_server-6] [INFO] [1797438864.603244696] [map_io]: mode: trinary
+[map_server-6] [INFO] [1797438864.603250265] [map_io]: negate: 0
+[map_server-6] [INFO] [1797438864.603665029] [map_io]: Loading image_file: /tmp/stet302-obstacle-test/install/mobile_manipulator_demo/share/mobile_manipulator_demo/config/lab.pgm
+[map_server-6] [INFO] [1797438864.605267112] [map_io]: Read map /tmp/stet302-obstacle-test/install/mobile_manipulator_demo/share/mobile_manipulator_demo/config/lab.pgm: 224 X 184 map @ 0.025 m/cell
+[lifecycle_manager-11] [INFO] [1797438864.613214926] [lifecycle_manager]: [34m[1mConfiguring amcl[0m[0m
+[amcl-7] [INFO] [1797438864.613454588] [amcl]: Configuring
+[amcl-7] [INFO] [1797438864.613517196] [amcl]: initTransforms
+[amcl-7] [INFO] [1797438864.624414965] [amcl]: initPubSub
+[amcl-7] [INFO] [1797438864.633284515] [amcl]: Subscribed to map topic.
+[lifecycle_manager-11] [INFO] [1797438864.640702316] [lifecycle_manager]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-8] [INFO] [1797438864.641252648] [planner_server]: Configuring
+[planner_server-8] [INFO] [1797438864.641296372] [global_costmap.global_costmap]: Configuring
+[planner_server-8] [INFO] [1797438864.665804796] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-8] [INFO] [1797438864.671682331] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-8] [INFO] [1797438864.675474884] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-8] [INFO] [1797438864.675609518] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-8] [INFO] [1797438864.677185917] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-8] [INFO] [1797438864.687085801] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-8] [INFO] [1797438864.687172626] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-8] [INFO] [1797438864.687876480] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-8] [INFO] [1797438864.745235037] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-8] [INFO] [1797438864.745313887] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-8] [INFO] [1797438864.746704602] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-11] [INFO] [1797438864.772238696] [lifecycle_manager]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-9] [INFO] [1797438864.772678025] [controller_server]: Configuring controller interface
+[controller_server-9] [INFO] [1797438864.772706267] [controller_server]: getting progress checker plugins..
+[controller_server-9] [INFO] [1797438864.772979205] [controller_server]: getting goal checker plugins..
+[controller_server-9] [INFO] [1797438864.773157626] [controller_server]: Controller frequency set to 12.0000Hz
+[controller_server-9] [INFO] [1797438864.773206642] [local_costmap.local_costmap]: Configuring
+[controller_server-9] [INFO] [1797438864.786189844] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-9] [INFO] [1797438864.794947844] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-9] [INFO] [1797438864.801307867] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-9] [INFO] [1797438864.801386593] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-9] [INFO] [1797438864.802219112] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[create-3] [INFO] [1797438864.844546961] [ros_gz_sim]: Entity creation successful.
+[controller_server-9] [INFO] [1797438864.879982617] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::PoseProgressChecker
+[controller_server-9] [INFO] [1797438864.883251621] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-9] [INFO] [1797438864.885108406] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-9] [INFO] [1797438864.886778510] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-9] [INFO] [1797438864.888320677] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-9] [INFO] [1797438864.899840531] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-11] [INFO] [1797438864.916720206] [lifecycle_manager]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-10] [INFO] [1797438864.917138474] [bt_navigator]: Configuring
+[bt_navigator-10] [INFO] [1797438864.928591972] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[INFO] [create-3]: process has finished cleanly [pid 3628]
+[lifecycle_manager-11] [INFO] [1797438865.032195081] [lifecycle_manager]: [34m[1mActivating map_server[0m[0m
+[map_server-6] [INFO] [1797438865.032428055] [map_server]: Activating
+[map_server-6] [INFO] [1797438865.032685654] [map_server]: Creating bond (map_server) to lifecycle manager.
+[planner_server-8] [INFO] [1797438865.032954668] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 224 X 184 at 0.025000 m/pix
+[amcl-7] [INFO] [1797438865.033002501] [amcl]: Received a 224 X 184 map @ 0.025 m/pix
+[mission-13] [INFO] [1797438865.097049754] [mission]: Waiting for localization
+[lifecycle_manager-11] [INFO] [1797438865.139129940] [lifecycle_manager]: Server map_server connected with bond.
+[lifecycle_manager-11] [INFO] [1797438865.139251138] [lifecycle_manager]: [34m[1mActivating amcl[0m[0m
+[amcl-7] [INFO] [1797438865.139677081] [amcl]: Activating
+[amcl-7] [INFO] [1797438865.139713500] [amcl]: initialPoseReceived
+[amcl-7] [INFO] [1797438865.139780720] [amcl]: Setting pose (0.000000): -1.450 -1.220 0.000
+[amcl-7] [INFO] [1797438865.139896401] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1797438865.245058709] [lifecycle_manager]: Server amcl connected with bond.
+[lifecycle_manager-11] [INFO] [1797438865.245152650] [lifecycle_manager]: [34m[1mActivating planner_server[0m[0m
+[planner_server-8] [INFO] [1797438865.245497729] [planner_server]: Activating
+[planner_server-8] [INFO] [1797438865.245534642] [global_costmap.global_costmap]: Activating
+[planner_server-8] [INFO] [1797438865.245542532] [global_costmap.global_costmap]: Checking transform
+[planner_server-8] [INFO] [1797438865.245580072] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[parameter_bridge-4] [INFO] [1797438865.330137313] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1797438865.334026940] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1797438865.337832387] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/rgbd/image (gz.msgs.Image) -> /rgbd/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1797438865.339725643] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/rgbd/depth_image (gz.msgs.Image) -> /rgbd/depth_image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1797438865.341913750] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/rgbd/camera_info (gz.msgs.CameraInfo) -> /rgbd/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1797438865.344841576] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/imu (gz.msgs.IMU) -> /imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1797438865.348080846] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/red_cube/pose (gz.msgs.Pose_V) -> /cube_pose (geometry_msgs/msg/PoseArray)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1797438865.351471465] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/sim_tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[planner_server-8] [INFO] [1797438865.745736083] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1797438866.245734273] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="student_robot"]/link[@name="base_link"]/sensor[@name="rgbd"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="student_robot"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="student_robot"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz-1] [INFO] [1797438866.633195244] [gz_ros_control]: Loading controller_manager
+[gz-1] [INFO] [1797438866.646872200] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gz-1] [WARN] [1797438866.646944598] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gz-1] [INFO] [1797438866.653687826] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[gz-1] [WARN] [1797438866.653754419] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[planner_server-8] [INFO] [1797438866.745813065] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1797438867.245738483] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gz-1] [WARN] [1797438867.653973114] [controller_manager]: Waiting for data on 'robot_description' topic to finish initialization
+[planner_server-8] [INFO] [1797438867.745692857] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gz-1] [INFO] [1797438867.990130926] [controller_manager]: Received robot description from topic.
+[gz-1] [INFO] [1797438867.990258061] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[gz-1] [INFO] [1797438867.995040497] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gz-1] [INFO] [1797438867.995128357] [gz_ros_control]: Loading joint: left_front_joint
+[gz-1] [INFO] [1797438867.995135219] [gz_ros_control]: 	State:
+[gz-1] [INFO] [1797438867.995168567] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995208316] [gz_ros_control]: 			 found initial value: 0.000000
+[gz-1] [INFO] [1797438867.995221035] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995228504] [gz_ros_control]: 	Command:
+[gz-1] [INFO] [1797438867.995231853] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995251249] [gz_ros_control]: Loading joint: left_rear_joint
+[gz-1] [INFO] [1797438867.995254588] [gz_ros_control]: 	State:
+[gz-1] [INFO] [1797438867.995257670] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995261071] [gz_ros_control]: 			 found initial value: 0.000000
+[gz-1] [INFO] [1797438867.995264615] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995267862] [gz_ros_control]: 	Command:
+[gz-1] [INFO] [1797438867.995270882] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995279841] [gz_ros_control]: Loading joint: right_front_joint
+[gz-1] [INFO] [1797438867.995286508] [gz_ros_control]: 	State:
+[gz-1] [INFO] [1797438867.995289806] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995293104] [gz_ros_control]: 			 found initial value: 0.000000
+[gz-1] [INFO] [1797438867.995296515] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995299710] [gz_ros_control]: 	Command:
+[gz-1] [INFO] [1797438867.995302915] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995310024] [gz_ros_control]: Loading joint: right_rear_joint
+[gz-1] [INFO] [1797438867.995313425] [gz_ros_control]: 	State:
+[gz-1] [INFO] [1797438867.995316476] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995319538] [gz_ros_control]: 			 found initial value: 0.000000
+[gz-1] [INFO] [1797438867.995322692] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995325712] [gz_ros_control]: 	Command:
+[gz-1] [INFO] [1797438867.995328640] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995335308] [gz_ros_control]: Loading joint: yaw_joint
+[gz-1] [INFO] [1797438867.995339766] [gz_ros_control]: 	State:
+[gz-1] [INFO] [1797438867.995344492] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995350071] [gz_ros_control]: 			 found initial value: 0.000000
+[gz-1] [INFO] [1797438867.995355567] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995359810] [gz_ros_control]: 	Command:
+[gz-1] [INFO] [1797438867.995362831] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995370310] [gz_ros_control]: Loading joint: shoulder_joint
+[gz-1] [INFO] [1797438867.995373916] [gz_ros_control]: 	State:
+[gz-1] [INFO] [1797438867.995376885] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995389593] [gz_ros_control]: 			 found initial value: -1.050000
+[gz-1] [INFO] [1797438867.995395387] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995398685] [gz_ros_control]: 	Command:
+[gz-1] [INFO] [1797438867.995401695] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995408918] [gz_ros_control]: Loading joint: elbow_joint
+[gz-1] [INFO] [1797438867.995412370] [gz_ros_control]: 	State:
+[gz-1] [INFO] [1797438867.995415555] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995418503] [gz_ros_control]: 			 found initial value: 1.050000
+[gz-1] [INFO] [1797438867.995421955] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995424852] [gz_ros_control]: 	Command:
+[gz-1] [INFO] [1797438867.995455847] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995467405] [gz_ros_control]: Loading joint: wrist_joint
+[gz-1] [INFO] [1797438867.995472357] [gz_ros_control]: 	State:
+[gz-1] [INFO] [1797438867.995475480] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995478532] [gz_ros_control]: 			 found initial value: 0.000000
+[gz-1] [INFO] [1797438867.995481932] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995485281] [gz_ros_control]: 	Command:
+[gz-1] [INFO] [1797438867.995488446] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995497877] [gz_ros_control]: Loading joint: left_finger_joint
+[gz-1] [INFO] [1797438867.995501133] [gz_ros_control]: 	State:
+[gz-1] [INFO] [1797438867.995504123] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995508284] [gz_ros_control]: 			 found initial value: 0.000000
+[gz-1] [INFO] [1797438867.995511551] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995514592] [gz_ros_control]: 	Command:
+[gz-1] [INFO] [1797438867.995517612] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995523992] [gz_ros_control]: Loading joint: right_finger_joint
+[gz-1] [INFO] [1797438867.995527095] [gz_ros_control]: 	State:
+[gz-1] [INFO] [1797438867.995530074] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995533095] [gz_ros_control]: 			 found initial value: 0.000000
+[gz-1] [INFO] [1797438867.995536279] [gz_ros_control]: 		 velocity
+[gz-1] [INFO] [1797438867.995539433] [gz_ros_control]: 	Command:
+[gz-1] [INFO] [1797438867.995542269] [gz_ros_control]: 		 position
+[gz-1] [INFO] [1797438867.995601136] [gz_ros_control]: Loading sensor: imu
+[gz-1] [INFO] [1797438867.995604897] [gz_ros_control]: 	State:
+[gz-1] [WARN] [1797438867.995608616] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gz-1] [INFO] [1797438867.995693332] [controller_manager]: Initialize hardware 'GazeboHardware'
+[gz-1] [WARN] [1797438867.995709615] [controller_manager.hardware_component.system.GazeboHardware]: Executor is not available during hardware component initialization for 'GazeboHardware'. Skipping node creation!
+[gz-1] [INFO] [1797438867.995772818] [controller_manager]: Successful initialization of hardware 'GazeboHardware'
+[gz-1] [INFO] [1797438867.995911368] [controller_manager]: Activating component 'GazeboHardware'.
+[gz-1] [INFO] [1797438867.995924374] [resource_manager]: 'configure' hardware 'GazeboHardware'
+[gz-1] [INFO] [1797438867.995929182] [gz_ros_control]: System Successfully configured!
+[gz-1] [INFO] [1797438867.995933066] [resource_manager]: Successful 'configure' of hardware 'GazeboHardware'
+[gz-1] [INFO] [1797438867.995940113] [resource_manager]: 'activate' hardware 'GazeboHardware'
+[gz-1] [INFO] [1797438867.995963999] [resource_manager]: Successful 'activate' of hardware 'GazeboHardware'
+[gz-1] [WARN] [1797438867.996039520] [controller_manager]: Component 'GazeboHardware' does not have read or write statistics initialized, skipping registration.
+[gz-1] [INFO] [1797438867.996045777] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[gz-1] [INFO] [1797438868.024392758] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gz-1] [INFO] [1797438868.024470405] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[gz-1] [INFO] [1797438868.030160880] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /tmp/stet302-obstacle-test/install/mobile_manipulator_demo/share/mobile_manipulator_demo/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true
+[spawner-5] [INFO] [1797438868.055834047] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[gz-1] [INFO] [1797438868.058420626] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gz-1] [INFO] [1797438868.058701055] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gz-1] [INFO] [1797438868.072261150] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[planner_server-8] [INFO] [1797438868.246457731] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gz-1] [WARN] [1797438868.686663377] [gz_ros_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.002 s).
+[planner_server-8] [INFO] [1797438868.745764334] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1797438869.245719939] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gz-1] [INFO] [1797438869.434949788] [controller_manager]: Successfully switched controllers!
+[spawner-5] [INFO] [1797438869.446083071] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[gz-1] [INFO] [1797438869.447228871] [controller_manager]: Loading controller : 'drive' of type 'diff_drive_controller/DiffDriveController'
+[gz-1] [INFO] [1797438869.447297429] [controller_manager]: Loading controller 'drive'
+[gz-1] [INFO] [1797438869.452403939] [controller_manager]: Controller 'drive' node arguments: --ros-args --params-file /tmp/stet302-obstacle-test/install/mobile_manipulator_demo/share/mobile_manipulator_demo/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true
+[spawner-5] [INFO] [1797438869.485558685] [spawner_joint_state_broadcaster]: Loaded drive
+[gz-1] [INFO] [1797438869.485920952] [controller_manager]: Configuring controller: 'drive'
+[gz-1] [INFO] [1797438869.496044110] [controller_manager]: Activating controllers: [ drive ]
+[gz-1] [INFO] [1797438869.504843975] [controller_manager]: Successfully switched controllers!
+[spawner-5] [INFO] [1797438869.515977799] [spawner_joint_state_broadcaster]: Configured and activated drive
+[gz-1] [INFO] [1797438869.517190596] [controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[gz-1] [INFO] [1797438869.517245681] [controller_manager]: Loading controller 'arm_controller'
+[gz-1] [INFO] [1797438869.522382513] [controller_manager]: Controller 'arm_controller' node arguments: --ros-args --params-file /tmp/stet302-obstacle-test/install/mobile_manipulator_demo/share/mobile_manipulator_demo/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true
+[amcl-7] [INFO] [1797438869.530633929] [amcl]: createLaserObject
+[spawner-5] [INFO] [1797438869.565786007] [spawner_joint_state_broadcaster]: Loaded arm_controller
+[gz-1] [INFO] [1797438869.566146652] [controller_manager]: Configuring controller: 'arm_controller'
+[gz-1] [INFO] [1797438869.566313629] [arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gz-1] [INFO] [1797438869.566353844] [arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[gz-1] [INFO] [1797438869.566380799] [arm_controller]: Using 'splines' interpolation method.
+[gz-1] [INFO] [1797438869.569712286] [arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[gz-1] [INFO] [1797438869.581552213] [arm_controller]: Setting initial scaling factor to 1.000000
+[gz-1] [INFO] [1797438869.581599515] [arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[gz-1] [INFO] [1797438869.585500347] [controller_manager]: Activating controllers: [ arm_controller ]
+[gz-1] [INFO] [1797438869.594955067] [arm_controller]: action_execution_timeout is disabled (set to 0.0)
+[gz-1] [INFO] [1797438869.595076496] [controller_manager]: Successfully switched controllers!
+[spawner-5] [INFO] [1797438869.606000913] [spawner_joint_state_broadcaster]: Configured and activated arm_controller
+[gz-1] [INFO] [1797438869.606930568] [controller_manager]: Loading controller : 'hand_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[gz-1] [INFO] [1797438869.606976708] [controller_manager]: Loading controller 'hand_controller'
+[gz-1] [INFO] [1797438869.607335711] [controller_manager]: Controller 'hand_controller' node arguments: --ros-args --params-file /tmp/stet302-obstacle-test/install/mobile_manipulator_demo/share/mobile_manipulator_demo/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true
+[spawner-5] [INFO] [1797438869.636107734] [spawner_joint_state_broadcaster]: Loaded hand_controller
+[gz-1] [INFO] [1797438869.636557335] [controller_manager]: Configuring controller: 'hand_controller'
+[gz-1] [INFO] [1797438869.636734909] [hand_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gz-1] [INFO] [1797438869.636799254] [hand_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[gz-1] [INFO] [1797438869.636812880] [hand_controller]: Using 'splines' interpolation method.
+[gz-1] [INFO] [1797438869.639561099] [hand_controller]: Action status changes will be monitored at 20.00 Hz.
+[gz-1] [INFO] [1797438869.648990402] [hand_controller]: Setting initial scaling factor to 1.000000
+[gz-1] [INFO] [1797438869.649040428] [hand_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[gz-1] [INFO] [1797438869.655733946] [controller_manager]: Activating controllers: [ hand_controller ]
+[gz-1] [INFO] [1797438869.664950673] [controller_manager]: Successfully switched controllers!
+[spawner-5] [INFO] [1797438869.675758088] [spawner_joint_state_broadcaster]: Configured and activated hand_controller
+[planner_server-8] [INFO] [1797438869.745711429] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.312000 but the earliest data is at time 1.600000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [spawner-5]: process has finished cleanly [pid 3630]
+[gz-1] [WARN] [1797438869.997676842] [drive]: Velocity command timed out. Braking.
+[planner_server-8] [INFO] [1797438870.245725561] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.806000 but the earliest data is at time 1.600000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-8] [INFO] [1797438870.745679866] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.300000 but the earliest data is at time 1.600000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-8] [INFO] [1797438871.245823056] [global_costmap.global_costmap]: start
+[planner_server-8] [INFO] [1797438872.297262880] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-8] [INFO] [1797438872.298944177] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1797438872.404073032] [lifecycle_manager]: Server planner_server connected with bond.
+[lifecycle_manager-11] [INFO] [1797438872.404139703] [lifecycle_manager]: [34m[1mActivating controller_server[0m[0m
+[controller_server-9] [INFO] [1797438872.404609630] [controller_server]: Activating
+[controller_server-9] [INFO] [1797438872.404671476] [local_costmap.local_costmap]: Activating
+[controller_server-9] [INFO] [1797438872.404685642] [local_costmap.local_costmap]: Checking transform
+[controller_server-9] [INFO] [1797438872.404972722] [local_costmap.local_costmap]: start
+[controller_server-9] [INFO] [1797438872.606600117] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-9] [INFO] [1797438872.606710082] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1797438872.716877901] [lifecycle_manager]: Server controller_server connected with bond.
+[lifecycle_manager-11] [INFO] [1797438872.716926570] [lifecycle_manager]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-10] [INFO] [1797438872.717321035] [bt_navigator]: Activating
+[bt_navigator-10] [INFO] [1797438872.732414029] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[mission-13] [INFO] [1797438872.736202763] [mission]: Navigate to pickup
+[bt_navigator-10] [INFO] [1797438872.737693513] [bt_navigator]: Begin navigating from current location (-1.45, -1.22) to (1.34, -1.22)
+[controller_server-9] [INFO] [1797438872.759500584] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-9] [WARN] [1797438872.759585694] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-9] [WARN] [1797438872.759603553] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[lifecycle_manager-11] [INFO] [1797438872.837883795] [lifecycle_manager]: Server bt_navigator connected with bond.
+[lifecycle_manager-11] [INFO] [1797438872.837935167] [lifecycle_manager]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-11] [INFO] [1797438872.837942561] [lifecycle_manager]: [34m[1mCreating bond timer...[0m[0m
+[controller_server-9] [INFO] [1797438893.207318466] [controller_server]: Reached the goal!
+[bt_navigator-10] [INFO] [1797438893.232086704] [bt_navigator]: Goal succeeded
+[mission-13] [INFO] [1797438893.232920068] [mission]: Navigate to pickup reached
+[mission-13] [INFO] [1797438893.233343594] [mission]: Grasp attempt 1: align using RGB-D
+[gz-1] [INFO] [1797438893.234564878] [hand_controller]: Received new action goal
+[gz-1] [INFO] [1797438893.234690378] [hand_controller]: Accepted new action goal
+[gz-1] [WARN] [1797438893.715317491] [drive]: Velocity command timed out. Braking.
+[gz-1] [INFO] [1797438894.225379706] [hand_controller]: Goal reached, success!
+[mission-13] [INFO] [1797438899.193912250] [mission]: RGB-D estimate in base frame: x=0.437, y=0.003, z=0.148 m
+[mission-13] [INFO] [1797438899.194285590] [mission]: Move to pre-grasp
+[move_group-12] [INFO] [1797438899.195424233] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-12] [INFO] [1797438899.195815405] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-12] [INFO] [1797438899.199281869] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[move_group-12] [INFO] [1797438899.199435298] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[move_group-12] [INFO] [1797438899.199756160] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-12] [INFO] [1797438899.199794541] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-12] [WARN] [1797438899.199800715] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[move_group-12] [INFO] [1797438899.199811807] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-12] [INFO] [1797438899.199831923] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-12] [INFO] [1797438899.200661177] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-12] [INFO] [1797438899.200899002] [move_group]: Calling Planner 'OMPL'
+[move_group-12] [INFO] [1797438899.213756107] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-12] [INFO] [1797438899.215368703] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-12] [WARN] [1797438899.215750912] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-12] [INFO] [1797438899.216129757] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438899.216165153] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438899.216256947] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-12] [INFO] [1797438899.219038861] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-12] [INFO] [1797438899.219128278] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438899.219163283] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438899.219425124] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[gz-1] [INFO] [1797438899.219694878] [arm_controller]: Received new action goal
+[gz-1] [INFO] [1797438899.219754887] [arm_controller]: Accepted new action goal
+[move_group-12] [INFO] [1797438899.219944454] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-12] [INFO] [1797438899.219959487] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[gz-1] [WARN] [1797438899.698632831] [drive]: Velocity command timed out. Braking.
+[gz-1] [INFO] [1797438902.439079080] [arm_controller]: Goal reached, success!
+[move_group-12] [INFO] [1797438902.470275884] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-12] [INFO] [1797438902.478879829] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-12] [INFO] [1797438902.479258092] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[mission-13] [INFO] [1797438902.480658970] [mission]: Approach the cube
+[move_group-12] [INFO] [1797438902.481434346] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-12] [INFO] [1797438902.481605020] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-12] [INFO] [1797438902.488839814] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[move_group-12] [INFO] [1797438902.488913900] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[move_group-12] [INFO] [1797438902.489030286] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-12] [INFO] [1797438902.489093148] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-12] [WARN] [1797438902.489097878] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[move_group-12] [INFO] [1797438902.489109878] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-12] [INFO] [1797438902.489120328] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-12] [INFO] [1797438902.489389352] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-12] [INFO] [1797438902.489453825] [move_group]: Calling Planner 'OMPL'
+[move_group-12] [INFO] [1797438902.501414353] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-12] [INFO] [1797438902.501774918] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-12] [WARN] [1797438902.501883076] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-12] [INFO] [1797438902.501999156] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438902.502018516] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438902.502078717] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-12] [INFO] [1797438902.509201499] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-12] [INFO] [1797438902.509285985] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438902.509306365] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438902.509466721] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[gz-1] [INFO] [1797438902.509717697] [arm_controller]: Received new action goal
+[gz-1] [INFO] [1797438902.509763533] [arm_controller]: Accepted new action goal
+[move_group-12] [INFO] [1797438902.509909712] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-12] [INFO] [1797438902.509921303] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[gz-1] [INFO] [1797438904.232375470] [arm_controller]: Goal reached, success!
+[move_group-12] [INFO] [1797438904.260407998] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-12] [INFO] [1797438904.262683204] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-12] [INFO] [1797438904.269363169] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[mission-13] [INFO] [1797438904.270611602] [mission]: Close fingers
+[gz-1] [INFO] [1797438904.271327806] [hand_controller]: Received new action goal
+[gz-1] [INFO] [1797438904.271404809] [hand_controller]: Accepted new action goal
+[gz-1] [INFO] [1797438905.262511390] [hand_controller]: Goal reached, success!
+[mission-13] [INFO] [1797438906.070872172] [mission]: Lift cube
+[move_group-12] [INFO] [1797438906.071821596] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-12] [INFO] [1797438906.072063145] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-12] [INFO] [1797438906.072991456] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[move_group-12] [INFO] [1797438906.073063330] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[move_group-12] [INFO] [1797438906.073180297] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-12] [INFO] [1797438906.073197516] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-12] [WARN] [1797438906.073201523] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[move_group-12] [INFO] [1797438906.073212330] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-12] [INFO] [1797438906.073221342] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-12] [INFO] [1797438906.073468875] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-12] [INFO] [1797438906.073517067] [move_group]: Calling Planner 'OMPL'
+[move_group-12] [INFO] [1797438906.085551184] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-12] [INFO] [1797438906.086234102] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-12] [WARN] [1797438906.086491239] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-12] [INFO] [1797438906.086617004] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438906.086636446] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438906.086707607] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-12] [INFO] [1797438906.093089481] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-12] [INFO] [1797438906.093174048] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438906.093194744] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438906.093358352] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[gz-1] [INFO] [1797438906.093617141] [arm_controller]: Received new action goal
+[gz-1] [INFO] [1797438906.093647511] [arm_controller]: Accepted new action goal
+[move_group-12] [INFO] [1797438906.093799630] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-12] [INFO] [1797438906.093819694] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[gz-1] [INFO] [1797438908.443053227] [arm_controller]: Goal reached, success!
+[move_group-12] [INFO] [1797438908.444227022] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-12] [INFO] [1797438908.444348047] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-12] [INFO] [1797438908.453454398] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[mission-13] [INFO] [1797438908.454785501] [mission]: Cube lift verified: z=0.238 m on attempt 1
+[mission-13] [INFO] [1797438908.455152468] [mission]: Move to carry pose
+[move_group-12] [INFO] [1797438908.456035810] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-12] [INFO] [1797438908.456277828] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-12] [INFO] [1797438908.463254118] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[move_group-12] [INFO] [1797438908.463328225] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[move_group-12] [INFO] [1797438908.463466917] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-12] [INFO] [1797438908.463484065] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-12] [WARN] [1797438908.463487806] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[move_group-12] [INFO] [1797438908.463498378] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-12] [INFO] [1797438908.463507187] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-12] [INFO] [1797438908.463732526] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-12] [INFO] [1797438908.463838900] [move_group]: Calling Planner 'OMPL'
+[move_group-12] [INFO] [1797438908.464967063] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-12] [INFO] [1797438908.465158310] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-12] [WARN] [1797438908.465228992] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-12] [INFO] [1797438908.465309389] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438908.465322897] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438908.465369723] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-12] [INFO] [1797438908.473279044] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-12] [INFO] [1797438908.473389424] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438908.473423965] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438908.473744718] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[gz-1] [INFO] [1797438908.474036865] [arm_controller]: Received new action goal
+[gz-1] [INFO] [1797438908.474085882] [arm_controller]: Accepted new action goal
+[move_group-12] [INFO] [1797438908.474291229] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-12] [INFO] [1797438908.474301954] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[gz-1] [INFO] [1797438909.393026376] [arm_controller]: Goal reached, success!
+[move_group-12] [INFO] [1797438909.424535431] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-12] [INFO] [1797438909.433193184] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-12] [INFO] [1797438909.433475924] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[mission-13] [INFO] [1797438909.434624558] [mission]: Navigate directly to drop-off
+[bt_navigator-10] [INFO] [1797438909.435467442] [bt_navigator]: Begin navigating from current location (1.43, -1.23) to (-1.36, 1.22)
+[controller_server-9] [INFO] [1797438909.456242652] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-9] [INFO] [1797438963.880013532] [controller_server]: Reached the goal!
+[bt_navigator-10] [INFO] [1797438963.909297980] [bt_navigator]: Goal succeeded
+[mission-13] [INFO] [1797438963.909926813] [mission]: Navigate directly to drop-off reached
+[mission-13] [INFO] [1797438963.910281794] [mission]: Lower cube onto the drop-off stand
+[move_group-12] [INFO] [1797438963.911303943] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-12] [INFO] [1797438963.911666781] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-12] [INFO] [1797438963.918141671] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[move_group-12] [INFO] [1797438963.918279536] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[move_group-12] [INFO] [1797438963.918446348] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-12] [INFO] [1797438963.918477756] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-12] [WARN] [1797438963.918482730] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[move_group-12] [INFO] [1797438963.918493645] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-12] [INFO] [1797438963.918502491] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-12] [INFO] [1797438963.918831789] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-12] [INFO] [1797438963.918889271] [move_group]: Calling Planner 'OMPL'
+[move_group-12] [INFO] [1797438963.930975775] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-12] [INFO] [1797438963.932027032] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-12] [WARN] [1797438963.932348793] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-12] [INFO] [1797438963.932482528] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438963.932507552] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438963.932585659] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-12] [INFO] [1797438963.938293951] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-12] [INFO] [1797438963.938379977] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438963.938399368] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438963.938678475] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[gz-1] [INFO] [1797438963.938873832] [arm_controller]: Received new action goal
+[gz-1] [INFO] [1797438963.938943712] [arm_controller]: Accepted new action goal
+[move_group-12] [INFO] [1797438963.939222706] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-12] [INFO] [1797438963.939243559] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[gz-1] [WARN] [1797438964.388020588] [drive]: Velocity command timed out. Braking.
+[gz-1] [INFO] [1797438967.010817126] [arm_controller]: Goal reached, success!
+[move_group-12] [INFO] [1797438967.039398238] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-12] [INFO] [1797438967.041101446] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-12] [INFO] [1797438967.048441663] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[mission-13] [INFO] [1797438967.050093158] [mission]: Open fingers
+[gz-1] [INFO] [1797438967.050850964] [hand_controller]: Received new action goal
+[gz-1] [INFO] [1797438967.050956929] [hand_controller]: Accepted new action goal
+[gz-1] [INFO] [1797438968.054614295] [hand_controller]: Goal reached, success!
+[mission-13] [INFO] [1797438968.102052129] [mission]: Retract arm clear of stand
+[move_group-12] [INFO] [1797438968.103063012] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-12] [INFO] [1797438968.103281332] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-12] [INFO] [1797438968.105047097] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[move_group-12] [INFO] [1797438968.105149425] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[move_group-12] [INFO] [1797438968.105299523] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-12] [INFO] [1797438968.105319648] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-12] [WARN] [1797438968.105323541] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[move_group-12] [INFO] [1797438968.105340863] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-12] [INFO] [1797438968.105351716] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-12] [INFO] [1797438968.105632704] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-12] [INFO] [1797438968.105741828] [move_group]: Calling Planner 'OMPL'
+[move_group-12] [INFO] [1797438968.107807961] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-12] [INFO] [1797438968.109147461] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-12] [WARN] [1797438968.109403066] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-12] [INFO] [1797438968.109552970] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438968.109572056] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438968.109642601] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-12] [INFO] [1797438968.115041520] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-12] [INFO] [1797438968.115117711] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438968.115138070] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438968.115335979] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[gz-1] [INFO] [1797438968.115591839] [arm_controller]: Received new action goal
+[gz-1] [INFO] [1797438968.115628971] [arm_controller]: Accepted new action goal
+[move_group-12] [INFO] [1797438968.115752127] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-12] [INFO] [1797438968.115762724] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[gz-1] [INFO] [1797438971.213286524] [arm_controller]: Goal reached, success!
+[move_group-12] [INFO] [1797438971.216105145] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-12] [INFO] [1797438971.223595446] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-12] [INFO] [1797438971.225217954] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[mission-13] [INFO] [1797438971.226644496] [mission]: Delivery verified: x=-1.791, y=1.301, z=0.140 m
+[mission-13] [INFO] [1797438971.227003997] [mission]: Fold arm
+[move_group-12] [INFO] [1797438971.227876878] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-12] [INFO] [1797438971.228067033] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-12] [INFO] [1797438971.233671892] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[move_group-12] [INFO] [1797438971.233782116] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[move_group-12] [INFO] [1797438971.233930645] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-12] [INFO] [1797438971.233974421] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-12] [WARN] [1797438971.233978660] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[move_group-12] [INFO] [1797438971.233989410] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-12] [INFO] [1797438971.233998357] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-12] [INFO] [1797438971.234234570] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-12] [INFO] [1797438971.234280109] [move_group]: Calling Planner 'OMPL'
+[move_group-12] [INFO] [1797438971.246016054] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-12] [INFO] [1797438971.247222218] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-12] [WARN] [1797438971.247458736] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-12] [INFO] [1797438971.247564834] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438971.247579487] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438971.247631099] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-12] [INFO] [1797438971.253635526] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-12] [INFO] [1797438971.253715354] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438971.253735184] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-12] [INFO] [1797438971.253953320] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[gz-1] [INFO] [1797438971.254212940] [arm_controller]: Received new action goal
+[gz-1] [INFO] [1797438971.254253200] [arm_controller]: Accepted new action goal
+[move_group-12] [INFO] [1797438971.254430251] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-12] [INFO] [1797438971.254459394] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[gz-1] [INFO] [1797438974.627291222] [arm_controller]: Goal reached, success!
+[move_group-12] [INFO] [1797438974.654724579] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-12] [INFO] [1797438974.657699885] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-12] [INFO] [1797438974.663918934] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[mission-13] [INFO] [1797438974.665612585] [mission]: Reverse clear of delivery platform
+[mission-13] [INFO] [1797438977.239917431] [mission]: Return home
+[bt_navigator-10] [INFO] [1797438977.240896998] [bt_navigator]: Begin navigating from current location (-0.95, 1.18) to (-1.45, -1.22)
+[controller_server-9] [INFO] [1797438977.261892850] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-9] [INFO] [1797439028.093701652] [controller_server]: Reached the goal!
+[bt_navigator-10] [INFO] [1797439028.122972868] [bt_navigator]: Goal succeeded
+[mission-13] [INFO] [1797439028.123667766] [mission]: Return home reached
+[mission-13] [INFO] [1797439028.124064955] [mission]: MISSION COMPLETE. Localization reports home error 0.104 m
+[INFO] [mission-13]: process has finished cleanly [pid 3638]
+[gz-1] [WARN] [1797439028.600661649] [drive]: Velocity command timed out. Braking.

@@ -8,7 +8,7 @@ xacro src/mobile_manipulator_demo/description/robot.urdf.xacro > /tmp/stet302_ro
 check_urdf /tmp/stet302_robot.urdf
 ```
 
-In Gazebo, look for the yellow pickup stand, green drop-off stand and red cube. The box dimensions in the SDF world determine the room map.
+In Gazebo, look for the yellow pickup stand, green drop-off stand and red cube. The gray box blocks the straight pickup line. Its SDF collision footprint is also marked occupied on the room map.
 
 ## Files and dimensions
 
@@ -17,7 +17,7 @@ In Gazebo, look for the yellow pickup stand, green drop-off stand and red cube. 
 - `worlds/lab.sdf` defines the room, obstacle, visual X, stands and movable cube.
 - `config/lab.pgm` and `config/lab.yaml` define the map image and its origin. When moving a stand, update the map and the mission goals together.
 
-![The pickup stand, delivery stand and blue X in Gazebo](../images/stations.png)
+![The pickup stand, gray obstacle, delivery stand and blue X in Gazebo](../images/stations.png)
 
 ## Model checks
 

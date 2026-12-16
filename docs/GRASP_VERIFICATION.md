@@ -1,6 +1,6 @@
 # First-attempt grasp verification
 
-Three sequential, freshly launched headless Gazebo missions with an isolated ROS domain and Gazebo partition for each run. Each mission started at the X and used one Nav2 goal from pickup to delivery.
+Before the obstacle moved into the pickup lane, three sequential, freshly launched headless Gazebo missions with an isolated ROS domain and Gazebo partition for each run. Each mission started at the X and used one Nav2 goal from pickup to delivery.
 
 | Trial | Physical lift | Drop-off error | Home error | Mission time |
 | --- | --- | --- | --- | --- |

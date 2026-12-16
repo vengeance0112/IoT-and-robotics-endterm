@@ -1,6 +1,6 @@
 # Calculations and theory
 
-This guide follows the mission from map geometry and camera measurements to wheel commands, arm angles, grasp checks and final test results. Dimensions and masses are simulation inputs. The three trial results come from recorded Gazebo measurements. Worked examples identified as illustrations use chosen values to explain a formula.
+This guide follows the mission from map geometry and camera measurements to wheel commands, arm angles, grasp checks and final test results. Dimensions and masses are simulation inputs. The three historical trial results, recorded before the obstacle moved into the pickup lane, come from Gazebo measurements. Worked examples identified as illustrations use chosen values to explain a formula.
 
 Use SI units in calculations. Convert metres to centimetres by multiplying by 100. Convert radians to degrees by multiplying by 180/π. In the robot base frame, +X points forward, +Y points left and +Z points up.
 
@@ -158,7 +158,11 @@ Izz = m × (sx² + sy²) / 12
 
 For the 3.000 kg chassis with sides 0.370, 0.280 and 0.070 m, the diagonal values are about (0.020825, 0.035450, 0.053825) kg·m². The Xacro puts the inertial origin at the box center. Wheel inertias are set explicitly in the model. These values describe the simulated links. [Robot inertial definitions](../src/mobile_manipulator_demo/description/robot.urdf.xacro)
 
-## Measured results and timing
+## Obstacle footprint and detour
+
+The box center is (−0.150, −1.220) m and its footprint measures 0.500 × 0.550 m. Subtract and add half the width and depth to get X bounds from −0.400 to 0.100 m and Y bounds from −1.495 to −0.945 m. Home and the pickup base goal lie at Y = −1.220 m, so their straight segment intersects the box. Its length is 1.345 − (−1.450) = 2.795 m. The occupancy grid uses 0.025 m cells and the live laser updates the costmaps. Add the distances between consecutive plan samples to measure the detour. The recorded Run 2 plan was about 3.19 m. [Current obstacle verification](OBSTACLE_VERIFICATION.md)
+
+## Historical grasp results and timing
 
 ### Drop-off and return errors
 
