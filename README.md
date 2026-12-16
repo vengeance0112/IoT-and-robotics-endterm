@@ -2,7 +2,7 @@
 
 **STET302 IoT and Robotics** Â· ROS 2 Jazzy Â· Gazebo Harmonic Â· Nav2 Â· MoveIt 2
 
-[Architecture](#end-to-end-architecture) Â· [Setup](#setup-on-a-new-machine) Â· [Demo walkthrough](#demo-walkthrough) Â· [Test results](#verified-results) Â· [Project files](#repository-guide)
+[Mission flow](#autonomous-mission-flowchart) Â· [Setup](#setup-on-a-new-machine) Â· [Demo walkthrough](#demo-walkthrough) Â· [Test results](#verified-results) Â· [Project files](#repository-guide)
 
 The robot drives from the blue X to the yellow stand, finds a red cube using RGB-D, picks it up with a parallel gripper, carries it directly to the green stand, and returns home. The stands are 4.43 m apart. Gazebo models the contacts and gravity during pickup, transport, and release.
 
@@ -20,127 +20,34 @@ Three fresh headless Gazebo runs completed on the final grasp configuration. Eac
 
 Position errors are distances measured from Gazebo poses to the center of the green stand or blue X. They are separate from AMCL's localization estimate. See the [timelines, calculations and raw logs](docs/GRASP_VERIFICATION.md).
 
-## End-to-end architecture
+## Autonomous mission flowchart
 
-The launch starts the simulation and autonomy stack. The robot uses LiDAR to estimate its position on a prebuilt map, and RGB-D to locate the cube relative to its base. Separate feedback paths confirm whether the navigation goal finished, whether the gripper lifted the object, and where the cube settled after release.
-
-```mermaid
-flowchart TD
-    subgraph Start["1 Â· Launch and model"]
-        direction LR
-        START["run_demo.sh"] --> LAUNCH["demo.launch.py"]
-        URDF["Robot Xacro and joint definitions"] --> RSP["Robot state publisher"]
-        WORLD["Room SDF and robot model"] --> GZ["Gazebo physics"]
-        LAUNCH --> RSP
-        LAUNCH --> GZ
-    end
-
-    subgraph Sense["2 Â· Sensors and pose estimation"]
-        direction LR
-        BRIDGE["ROS â†” Gazebo bridge"]
-        CLOCK["ROS simulation clock"]
-        AMCL["AMCL localization"]
-        MAP["Map server and room map"]
-        TF["TF Â· map â†’ odom â†’ base and sensors"]
-        RGBD["Cube detector Â· red pixels and depth"]
-        TARGET["Cube position in base frame"]
-        IMU["IMU topic for inspection"]
-        BRIDGE --> CLOCK
-        BRIDGE -->|Scan| AMCL
-        MAP --> AMCL
-        AMCL -->|Map to odom| TF
-        BRIDGE -->|Gazebo odometry transform| TF
-        BRIDGE -->|Color, depth and camera calibration| RGBD
-        BRIDGE --> IMU
-        TF --> RGBD
-        RGBD --> TARGET
-    end
-
-    subgraph Decide["3 Â· Mission and planning"]
-        direction LR
-        READY["Localization and active navigator"]
-        MISSION["Mission coordinator"]
-        NAV["Nav2 global planner and local controller"]
-        IK["Geometric arm target calculation"]
-        MOVEIT["MoveIt and OMPL trajectory planning"]
-        READY --> MISSION
-        MISSION -->|Pickup, direct delivery, home| NAV
-        MISSION -->|Pre-grasp, lift, carry and place| IK
-        IK --> MOVEIT
-        NAV -->|Navigation result| MISSION
-        MOVEIT -->|Motion result| MISSION
-    end
-
-    subgraph Act["4 Â· Control and physical feedback"]
-        direction LR
-        DRIVE["Drive controller Â· four wheels"]
-        ARM["Arm trajectory controller Â· four joints"]
-        HAND["Hand trajectory controller Â· two fingers"]
-        CONTROL["Gazebo ros2_control interface"]
-        JOINTS["Joint-state broadcaster"]
-        CHECK["Measured lift, payload retention and release"]
-        DRIVE --> CONTROL
-        ARM --> CONTROL
-        HAND --> CONTROL
-        CONTROL --> JOINTS
-    end
-
-    subgraph Observe["5 Â· Operator display"]
-        direction LR
-        RVIZ["RViz Â· model, map, scan and navigation path"]
-        LOG["Terminal Â· mission stages and measured results"]
-    end
-
-    LAUNCH --> READY
-    GZ -->|Clock, scan, RGB-D, IMU and poses| BRIDGE
-    CLOCK --> MISSION
-    RSP -->|Robot link frames| TF
-    JOINTS -->|Joint positions| RSP
-    JOINTS --> MOVEIT
-    TF --> READY
-    TF --> NAV
-    MAP --> NAV
-    BRIDGE -->|Scan for obstacles| NAV
-    TARGET --> MISSION
-    NAV -->|Stamped velocity| DRIVE
-    MISSION -->|Local alignment and stand clearance| DRIVE
-    MOVEIT -->|Arm trajectory| ARM
-    MISSION -->|Open and close| HAND
-    CONTROL -->|Wheel, arm and finger commands| GZ
-    BRIDGE -->|Cube pose used for verification| CHECK
-    CHECK -->|Confirmed or retry| MISSION
-    TF --> RVIZ
-    MAP --> RVIZ
-    NAV --> RVIZ
-    BRIDGE -->|Scan| RVIZ
-    MISSION --> LOG
-
-    classDef simulation fill:#17465c,stroke:#69c5e4,color:#fff
-    classDef decision fill:#264d3b,stroke:#78dba9,color:#fff
-    classDef evidence fill:#55382a,stroke:#f4bf78,color:#fff
-    class GZ,BRIDGE,CONTROL simulation
-    class MISSION,NAV,MOVEIT decision
-    class CHECK,RVIZ,LOG evidence
-```
-
-### Mission sequence and retry behavior
+The robot leaves the blue X, picks up the red cube from the yellow stand, carries it directly to the green stand, and returns to the X.
 
 ```mermaid
 flowchart TD
-    A["Wait for localization and Nav2"] --> B["Drive from the X to the yellow stand"]
-    B --> C["Use RGB-D to center the cube"]
-    C --> D["Lower gripper, close, settle and lift"]
-    D --> E{"Cube rose in Gazebo?"}
-    E -->|Yes| F["Carry pose and one direct Nav2 goal to green"]
-    E -->|Miss with attempts remaining| C
-    E -->|Attempts exhausted| X["Report failure and stop the base"]
-    F --> G["Check that the cube is still held"]
-    G --> H["Lower, release and retract"]
-    H --> I{"Cube settled on the stand?"}
-    I -->|Yes| J["Clear the stand and drive to the X"]
-    I -->|No| X
-    J --> K["Report mission completion"]
+    START(["Start at the blue X"]) --> READY["Wait for localization and Nav2"]
+    READY --> PICKUP["Drive to the yellow pickup stand"]
+    PICKUP --> ALIGN["Find the cube with RGB-D and center the base"]
+    ALIGN --> GRASP["Lower the gripper, close the fingers, and lift"]
+    GRASP --> LIFT{"Did the cube rise?"}
+    LIFT -->|Yes| CARRY["Move the arm into its carry pose"]
+    LIFT -->|No, attempts remain| RETRY["Open fingers and clear the camera view"]
+    RETRY --> ALIGN
+    LIFT -->|No, third attempt failed| STOP(["Stop the base and report failure"])
+    CARRY --> DROP["Drive directly to the green stand"]
+    DROP --> HELD{"Is the cube still held near the stand?"}
+    HELD -->|Yes| RELEASE["Lower the cube, open fingers, and retract"]
+    HELD -->|No| STOP
+    RELEASE --> PLACED{"Is the cube on the green stand?"}
+    PLACED -->|Yes| HOME["Back away and drive to the blue X"]
+    PLACED -->|No| STOP
+    HOME --> DONE(["Mission complete"])
 ```
+
+Nav2 handles all three trips. Eligible navigation failures can be retried twice. At pickup, the camera guides alignment, MoveIt moves the arm, and the mission checks the cube's Gazebo position to confirm the lift. A missed lift triggers another camera observation and alignment before retrying. If a required step fails or times out, the mission reports the failure and stops the base.
+
+See the [system architecture](docs/01_ARCHITECTURE.md) for the ROS data flow and controller connections.
 
 <details>
 <summary><strong>How the coordinate frames fit together</strong></summary>
