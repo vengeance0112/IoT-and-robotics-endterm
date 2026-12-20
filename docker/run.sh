@@ -3,7 +3,7 @@ set -euo pipefail
 
 image=stet302-mobile-manipulator:jazzy
 name=stet302-demo
-options=(--rm --init --name "$name" --shm-size=512m)
+options=(--rm --init --name "$name" --shm-size=512m -e "GZ_PARTITION=stet302-docker-$$-$RANDOM")
 
 if ! docker image inspect "$image" >/dev/null 2>&1; then
     echo "Build the image first with: docker build -t $image ."

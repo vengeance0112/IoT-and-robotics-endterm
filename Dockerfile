@@ -25,5 +25,6 @@ RUN chmod +x ./*.sh /usr/local/bin/stet302-entrypoint \
 # The default image works on machines without a dedicated GPU.
 ENV LIBGL_ALWAYS_SOFTWARE=1
 ENV QT_X11_NO_MITSHM=1
+ENV GZ_PARTITION=stet302_docker
 ENTRYPOINT ["/usr/local/bin/stet302-entrypoint"]
 CMD []
