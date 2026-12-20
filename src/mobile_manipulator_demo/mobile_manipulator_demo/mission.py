@@ -226,7 +226,14 @@ class Mission(Node):
         for attempt in range(1, 4):
             self.report(f'Grasp attempt {attempt}: align using RGB-D')
             self.fingers(0.)
-            p = self.align_for_pickup()
+            try:
+                p = self.align_for_pickup()
+            except RuntimeError as error:
+                if attempt == 3:
+                    raise
+                self.report(f'RGB-D alignment failed on attempt {attempt}: {error}. Reapproaching pickup.')
+                self.navigate(PICKUP, 'Reapproach pickup')
+                continue
             grip_height = max(.147, min(p.z + .003, .154))
             self.arm(joint_target(p.x, p.y, grip_height + .055), 'Move to pre-grasp')
             self.arm(joint_target(p.x, p.y, grip_height), 'Approach the cube')

@@ -4,6 +4,10 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 if [[ ! -f install/local_setup.bash ]]; then
     ./build.sh
 fi
+if [[ -z "${GZ_PARTITION:-}" ]]; then
+    export GZ_PARTITION="stet302-native-$$-$RANDOM"
+    printf '%s\n' "$GZ_PARTITION" > install/.gazebo-partition
+fi
 source env.sh
 # Frame the X and both platforms once the Gazebo window is ready.
 if [[ " $* " != *" gui:=false "* ]]; then
