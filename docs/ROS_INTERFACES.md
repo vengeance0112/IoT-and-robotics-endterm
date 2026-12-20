@@ -18,6 +18,18 @@ Run the demo first and source `env.sh` from the project root in a second termina
 | `/cube_pose` | Simulated cube pose | Confirms the physical lift and final release location |
 | `/mission/status` and `/cube_marker` | Mission text and detected target visualization | Help identify the current stage and camera target |
 
+## Live ROS graph
+
+The [full rqt_graph screenshot](../evidence/rqt-graph.png) was captured while
+Nav2 was driving from the blue X toward pickup. It shows the ROS 2 nodes and
+topics discovered during the run. Follow `/scan` from the Gazebo bridge to
+localization and the costmaps, the RGB-D topics to the mission node, and
+`/drive/cmd_vel` to the drive controller.
+
+To view it live, source `env.sh` in a second terminal while the demo is
+running, then run `ros2 run rqt_graph rqt_graph`. Select **Nodes/Topics (all)**
+and refresh the graph. Install `ros-jazzy-rqt-graph` if the tool is missing.
+
 ## Inspect a running mission
 
 ```bash
