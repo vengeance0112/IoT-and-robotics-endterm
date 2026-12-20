@@ -4,7 +4,8 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 if [[ ! -f install/local_setup.bash ]]; then
     ./build.sh
 fi
-if [[ -z "${GZ_PARTITION:-}" ]]; then
+if [[ -z "${GZ_PARTITION:-}" || "$GZ_PARTITION" == stet302_student_lab ||
+      "$GZ_PARTITION" == stet302-native-* ]]; then
     export GZ_PARTITION="stet302-native-$$-$RANDOM"
     printf '%s\n' "$GZ_PARTITION" > install/.gazebo-partition
 fi
