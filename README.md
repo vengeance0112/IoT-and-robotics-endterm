@@ -62,6 +62,34 @@ See the [system architecture](docs/01_ARCHITECTURE.md) for the ROS data flow and
 
 ## Setup on a new machine
 
+### Docker setup on Ubuntu
+
+Docker packages the ROS 2 Jazzy and Gazebo Harmonic simulation with Nav2,
+MoveIt 2, RViz, the robot model and the mission code. It also works with
+software rendering for laptops without a dedicated GPU.
+
+Install Docker Engine on the Ubuntu laptop and make sure `docker version`
+works. Then open a terminal on that laptop:
+
+```bash
+git clone https://github.com/vengeance0112/IoT-and-robotics-endterm.git
+cd IoT-and-robotics-endterm
+docker build -t stet302-mobile-manipulator:jazzy .
+./docker/run.sh
+```
+
+The first build downloads the ROS and simulation dependencies. Subsequent
+launches reuse the image. The default command opens Gazebo and RViz in the
+Ubuntu desktop. For a terminal-only mission, use `./docker/run.sh --headless`.
+Stop the mission with Ctrl+C and rerun the command to start from a fresh world.
+
+See the [Docker setup and troubleshooting guide](docs/DOCKER.md) for display
+access, checking ROS topics inside the container, rebuilding after edits and
+checking for host clock issues. The MATLAB kinematics walkthrough remains
+available in the repository and runs separately in a licensed MATLAB installation.
+
+### Native Ubuntu or WSL setup
+
 ### 1. Choose the environment
 
 Use Ubuntu 24.04 with ROS 2 Jazzy and Gazebo Harmonic. On Windows, open an Ubuntu 24.04 WSL terminal and clone into the Linux filesystem. Gazebo and RViz windows need a graphical Linux session or WSLg. MATLAB is optional and runs independently.

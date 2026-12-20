@@ -1,0 +1,14 @@
+.git
+.vscode
+build
+install
+log
+logs
+docs
+evidence
+matlab
+*.code-workspace
+*.zip
+*.pptx
+*.pdf
+**/__pycache__
